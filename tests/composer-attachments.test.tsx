@@ -1,4 +1,4 @@
-import { act, render } from "@testing-library/react";
+import { act, render } from "./react-dom";
 import { describe, expect, it, vi } from "vitest";
 
 import { AgentComposer, type AgentComposerProps } from "../src/index";

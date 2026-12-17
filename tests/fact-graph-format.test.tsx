@@ -1,4 +1,4 @@
-import { act, render } from "@testing-library/react";
+import { act, render } from "./react-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 /*

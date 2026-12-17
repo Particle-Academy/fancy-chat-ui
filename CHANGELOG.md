@@ -8,6 +8,10 @@ version number is not a stability promise until 1.0; read the entry.
 
 ## [Unreleased]
 
+### Changed
+
+- Use Vitest, jsdom and a local React createRoot/act test harness; remove testing-library development dependencies without changing assertions or test counts.
+
 ### Fixed
 
 - Preserve the third-party checker exit code through checkout cleanup on Windows CI; a failed check can no longer report success.

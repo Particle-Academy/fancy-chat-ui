@@ -1,4 +1,4 @@
-import { act, fireEvent, render, renderHook } from "@testing-library/react";
+import { act, fireEvent, render, renderHook } from "./react-dom";
 import { projectThread } from "@particle-academy/fancy-chat-js";
 import { describe, expect, it, vi } from "vitest";
 

@@ -1,4 +1,4 @@
-import { act, renderHook } from "@testing-library/react";
+import { act, renderHook } from "./react-dom";
 import { describe, expect, it } from "vitest";
 
 import { useAgentThread, type ChatTransport } from "../src/index";

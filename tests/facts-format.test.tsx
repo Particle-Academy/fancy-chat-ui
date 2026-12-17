@@ -1,4 +1,4 @@
-import { act, fireEvent, render } from "@testing-library/react";
+import { act, fireEvent, render } from "./react-dom";
 import { describe, expect, it, vi } from "vitest";
 
 import { FactsExplorer, G282_VERSION, readChunkListing, type KnowledgeAdapter, type KnowledgeChunk, type KnowledgeFact } from "../src/knowledge/index";

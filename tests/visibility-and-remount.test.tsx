@@ -1,4 +1,4 @@
-import { act, render } from "@testing-library/react";
+import { act, render } from "./react-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useMemo, useState, type ReactNode } from "react";
 import { projectThread, type ChatEvent, type ThreadState } from "@particle-academy/fancy-chat-js";

@@ -1,5 +1,5 @@
 import { StrictMode } from "react";
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "./react-dom";
 import { describe, expect, it, vi } from "vitest";
 
 import {

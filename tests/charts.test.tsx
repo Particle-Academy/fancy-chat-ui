@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react";
+import { render } from "./react-dom";
 import { describe, expect, it, vi } from "vitest";
 
 // jsdom has no canvas, so fancy-echarts' component is replaced by a probe that

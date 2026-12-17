@@ -1,4 +1,4 @@
-import { fireEvent, render } from "@testing-library/react";
+import { fireEvent, render } from "./react-dom";
 import { describe, expect, it, vi } from "vitest";
 import { createPartRegistry, type Part } from "@particle-academy/fancy-chat-js";
 

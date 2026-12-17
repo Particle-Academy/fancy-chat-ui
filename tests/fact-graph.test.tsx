@@ -1,4 +1,4 @@
-import { fireEvent, render } from "@testing-library/react";
+import { fireEvent, render } from "./react-dom";
 import { describe, expect, it, vi } from "vitest";
 
 // jsdom has no canvas: a probe records the option and exposes the click handler.

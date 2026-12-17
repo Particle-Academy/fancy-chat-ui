@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { act, fireEvent, render } from "@testing-library/react";
+import { act, fireEvent, render } from "./react-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ChatEvent } from "@particle-academy/fancy-chat-js";
 

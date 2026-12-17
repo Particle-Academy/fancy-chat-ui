@@ -8,6 +8,10 @@ version number is not a stability promise until 1.0; read the entry.
 
 ## [Unreleased]
 
+### Fixed
+
+- Preserve the third-party checker exit code through checkout cleanup on Windows CI; a failed check can no longer report success.
+
 ### Security
 
 - Patch the cross-spawn development dependency tree for GHSA-ghv9-86vm-4v8m on Windows; the published package is unchanged.

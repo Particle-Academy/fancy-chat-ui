@@ -130,7 +130,7 @@ export function ApprovalCard(props: ApprovalCardProps): ReactNode {
                 {labels.approvalDeciding}
               </Text>
             ) : null}
-            {record.state === "apply-failed" && record.error ? <Text className="text-xs text-red-600">{record.error}</Text> : null}
+            {record.state === "apply-failed" && record.error ? <Text className="text-xs text-[color:var(--fancy-error,var(--color-red-600))]">{record.error}</Text> : null}
           </div>
         </Card.Body>
         {pending ? (

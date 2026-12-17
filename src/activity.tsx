@@ -38,7 +38,7 @@ export function ThinkingBlock({ entry, expanded, onExpandedChange, labels: l }: 
         </Button>
       </div>
       {open ? (
-        <div data-fancy-chat-thinking-text="" className="border-l-2 border-zinc-200 pl-3 text-sm opacity-80 dark:border-zinc-700">
+        <div data-fancy-chat-thinking-text="" className="border-l-2 border-[color:var(--fancy-border,var(--color-zinc-200))] pl-3 text-sm opacity-80 dark:border-[color:var(--fancy-border-dark,var(--color-zinc-700))]">
           <ContentRenderer value={entry.text} format="markdown" streaming={entry.live} />
         </div>
       ) : null}
@@ -73,11 +73,11 @@ type Loaded = { status: "idle" } | { status: "loading" } | { status: "error" } |
 function ToolOutput({ text, language, failure, cut, labels }: { text: string; language: string | null; failure: boolean; cut: boolean; labels: ChatLabels }): ReactNode {
   const code = language !== null && language !== "" && language !== "text";
   return (
-    <div data-fancy-chat-tool-output="" data-fancy-chat-tool-output-language={language ?? undefined} className={failure ? "rounded border border-red-200 p-2 dark:border-red-900" : undefined}>
+    <div data-fancy-chat-tool-output="" data-fancy-chat-tool-output-language={language ?? undefined} className={failure ? "rounded border border-[color:var(--fancy-p-danger-200,var(--color-red-200))] p-2 dark:border-[color:var(--fancy-p-danger-900,var(--color-red-900))]" : undefined}>
       {code ? (
         <CodeBlock code={text} language={language as never} />
       ) : (
-        <Text className={`whitespace-pre-wrap break-words font-mono text-xs ${failure ? "text-red-700 dark:text-red-400" : ""}`}>{text}</Text>
+        <Text className={`whitespace-pre-wrap break-words font-mono text-xs ${failure ? "text-[color:var(--fancy-p-danger-700,var(--color-red-700))] dark:text-[color:var(--fancy-error-dark,var(--color-red-400))]" : ""}`}>{text}</Text>
       )}
       {cut ? (
         <Text data-fancy-chat-tool-output-truncated="" className="mt-1 text-xs opacity-70">
@@ -172,7 +172,7 @@ export function ToolRow({ entry, expanded, onExpandedChange, onRetry, renderOutp
         </Text>
       ) : null}
       {open && loaded.status === "error" ? (
-        <Text data-fancy-chat-tool-output-error="" className="text-xs text-red-600">
+        <Text data-fancy-chat-tool-output-error="" className="text-xs text-[color:var(--fancy-error,var(--color-red-600))]">
           {labels.toolOutputError}
         </Text>
       ) : null}

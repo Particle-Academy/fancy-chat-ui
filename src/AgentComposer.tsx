@@ -129,12 +129,12 @@ export function AgentComposer(props: AgentComposerProps): ReactNode {
         labels={{ stop: labels.stop }}
       />
       {typed ? (
-        <div data-fancy-chat-typed-approval={typed.decision} role="status" className="mt-1 text-xs text-amber-700 dark:text-amber-400">
+        <div data-fancy-chat-typed-approval={typed.decision} role="status" className="mt-1 text-xs text-[color:var(--fancy-p-warning-700,var(--color-amber-700))] dark:text-[color:var(--fancy-p-warning-400,var(--color-amber-400))]">
           {labels.typedApproval(typed.decision)}
         </div>
       ) : null}
       {outcomeText ? (
-        <div data-fancy-chat-send-outcome="" data-fancy-chat-delivery={outcome?.delivery} role="status" className={outcome?.delivery === "failed" ? "mt-1 text-xs text-red-600 dark:text-red-400" : "mt-1 text-xs opacity-70"}>
+        <div data-fancy-chat-send-outcome="" data-fancy-chat-delivery={outcome?.delivery} role="status" className={outcome?.delivery === "failed" ? "mt-1 text-xs text-[color:var(--fancy-error,var(--color-red-600))] dark:text-[color:var(--fancy-error-dark,var(--color-red-400))]" : "mt-1 text-xs opacity-70"}>
           {outcomeText}
         </div>
       ) : null}

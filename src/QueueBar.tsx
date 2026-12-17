@@ -35,7 +35,7 @@ export function QueueBar(props: QueueBarProps): ReactNode {
   const labels = mergeLabels(props.labels);
   if (messages.length === 0) return null;
   return (
-    <div data-fancy-chat-queue="" data-fancy-chat-queue-count={messages.length} className="flex flex-col gap-1 rounded-md border border-zinc-200 p-2 text-sm dark:border-zinc-700">
+    <div data-fancy-chat-queue="" data-fancy-chat-queue-count={messages.length} className="flex flex-col gap-1 rounded-md border border-[color:var(--fancy-border,var(--color-zinc-200))] p-2 text-sm dark:border-[color:var(--fancy-border-dark,var(--color-zinc-700))]">
       <div className="flex flex-wrap items-center gap-2">
         <Badge color="amber" variant="soft" size="sm">
           {labels.queued(messages.length)}

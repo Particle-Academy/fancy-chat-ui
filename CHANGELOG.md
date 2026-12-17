@@ -8,6 +8,10 @@ version number is not a stability promise until 1.0; read the entry.
 
 ## [Unreleased]
 
+### Security
+
+- Patch the cross-spawn development dependency tree for GHSA-ghv9-86vm-4v8m on Windows; the published package is unchanged.
+
 ## [0.5.2] - 2026-11-25
 
 ### Fixed

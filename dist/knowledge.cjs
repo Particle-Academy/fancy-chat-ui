@@ -167,7 +167,7 @@ var DEFAULT_FACTS_LABELS = {
   shapeRefused: "The knowledge service returned a shape this explorer does not recognise. Nothing from it is shown.",
   loadFailed: "The knowledge service could not be reached."
 };
-var STATUS_COLOR = { accepted: "emerald", proposed: "amber", belief: "zinc" };
+var STATUS_COLOR = { accepted: "success", proposed: "warning", belief: "zinc" };
 function defaultEvidenceLabel(c) {
   const p = c.provenance;
   const title = c.sourceTitle ?? "";
@@ -179,7 +179,7 @@ function errorText(r, labels) {
 }
 function ErrorLine({ text, area }) {
   if (!text) return null;
-  return /* @__PURE__ */ jsxRuntime.jsx("div", { "data-fancy-chat-knowledge-error": area, children: /* @__PURE__ */ jsxRuntime.jsx(reactFancy.Callout, { color: "red", children: text }) });
+  return /* @__PURE__ */ jsxRuntime.jsx("div", { "data-fancy-chat-knowledge-error": area, children: /* @__PURE__ */ jsxRuntime.jsx(reactFancy.Callout, { color: "danger", children: text }) });
 }
 function FactsExplorer(props) {
   const { adapter, includeUnaccepted = true, onAccept, onReject, graph: Graph, className, pageSize = 50, formatDate = defaultFormatDate, evidenceLabel = defaultEvidenceLabel } = props;
@@ -341,7 +341,7 @@ function FactsExplorer(props) {
         /* @__PURE__ */ jsxRuntime.jsx(reactFancy.Table.Cell, { children: /* @__PURE__ */ jsxRuntime.jsxs("div", { className: "flex gap-1", children: [
           /* @__PURE__ */ jsxRuntime.jsx(reactFancy.Button, { size: "xs", variant: "ghost", "data-fancy-chat-fact-open": f.id, onClick: () => setOpen(f.id), children: labels.open }),
           canDecide && f.status === "proposed" ? /* @__PURE__ */ jsxRuntime.jsxs(jsxRuntime.Fragment, { children: [
-            /* @__PURE__ */ jsxRuntime.jsx(reactFancy.Button, { size: "xs", color: "emerald", "data-fancy-chat-fact-accept": f.id, "data-fancy-chat-human-only": "", disabled: busy !== null, onClick: () => void decide(f, onAccept), children: labels.accept }),
+            /* @__PURE__ */ jsxRuntime.jsx(reactFancy.Button, { size: "xs", color: "success", "data-fancy-chat-fact-accept": f.id, "data-fancy-chat-human-only": "", disabled: busy !== null, onClick: () => void decide(f, onAccept), children: labels.accept }),
             /* @__PURE__ */ jsxRuntime.jsx(reactFancy.Button, { size: "xs", variant: "ghost", "data-fancy-chat-fact-reject": f.id, "data-fancy-chat-human-only": "", disabled: busy !== null, onClick: () => void decide(f, onReject), children: labels.reject })
           ] }) : null
         ] }) })
@@ -375,7 +375,7 @@ function FactsExplorer(props) {
             // Not animated: an animated item stays hidden until it scrolls into view.
             /* @__PURE__ */ jsxRuntime.jsx(reactFancy.Timeline, { animated: false, children: versions.map((v) => {
               const current = v.id === open.id;
-              return /* @__PURE__ */ jsxRuntime.jsx(reactFancy.Timeline.Item, { color: current ? "emerald" : "zinc", active: current, children: /* @__PURE__ */ jsxRuntime.jsxs("div", { "data-fancy-chat-fact-version": v.id, "data-fancy-chat-fact-version-current": current ? "true" : "false", className: "flex flex-col", children: [
+              return /* @__PURE__ */ jsxRuntime.jsx(reactFancy.Timeline.Item, { color: current ? "success" : "zinc", active: current, children: /* @__PURE__ */ jsxRuntime.jsxs("div", { "data-fancy-chat-fact-version": v.id, "data-fancy-chat-fact-version-current": current ? "true" : "false", className: "flex flex-col", children: [
                 /* @__PURE__ */ jsxRuntime.jsx(reactFancy.Text, { className: "whitespace-pre-wrap break-words", children: v.object }),
                 /* @__PURE__ */ jsxRuntime.jsx(reactFancy.Text, { className: "text-xs opacity-70", children: [labels.validRange(formatDate(v.validFrom), v.validTo ? formatDate(v.validTo) : null), labels.status[v.status], v.supersededBy ? labels.superseded : current ? labels.current : ""].filter(Boolean).join(" \xB7 ") })
               ] }) }, v.id);
@@ -405,7 +405,7 @@ var DEFAULT_KNOWLEDGE_LABELS = {
   loadFailed: "The knowledge service could not be reached.",
   close: "Close"
 };
-var DISPLAY_COLOR = { done: "emerald", failed: "red", queued: "sky", running: "sky", unknown: "zinc" };
+var DISPLAY_COLOR = { done: "success", failed: "danger", queued: "info", running: "info", unknown: "zinc" };
 function errorText2(r, labels) {
   if (r.ok) return "";
   return r.error === "knowledge.version" ? labels.versionRefused(r.version ?? null) : labels.shapeRefused;
@@ -421,7 +421,7 @@ function useControlled(value, onChange, initial) {
 }
 function ErrorLine2({ text, area }) {
   if (!text) return null;
-  return /* @__PURE__ */ jsxRuntime.jsx("div", { "data-fancy-chat-knowledge-error": area, children: /* @__PURE__ */ jsxRuntime.jsx(reactFancy.Callout, { color: "red", children: text }) });
+  return /* @__PURE__ */ jsxRuntime.jsx("div", { "data-fancy-chat-knowledge-error": area, children: /* @__PURE__ */ jsxRuntime.jsx(reactFancy.Callout, { color: "danger", children: text }) });
 }
 function KnowledgeExplorer(props) {
   const { adapter, jobsAvailable = false, now = Date.now, pageSize = 50, searchLimit = 10, className } = props;
@@ -581,7 +581,7 @@ function KnowledgeExplorer(props) {
       /* @__PURE__ */ jsxRuntime.jsx(reactFancy.Text, { className: "font-medium", children: labels.ingest }),
       /* @__PURE__ */ jsxRuntime.jsx(ErrorLine2, { text: jobsError, area: "ingest" }),
       /* @__PURE__ */ jsxRuntime.jsx(ErrorLine2, { text: workerError, area: "worker" }),
-      alarm ? /* @__PURE__ */ jsxRuntime.jsx("div", { "data-fancy-chat-knowledge-worker-alarm": "", role: "alert", children: /* @__PURE__ */ jsxRuntime.jsx(reactFancy.Callout, { color: "red", children: labels.nothingProcessing }) }) : null,
+      alarm ? /* @__PURE__ */ jsxRuntime.jsx("div", { "data-fancy-chat-knowledge-worker-alarm": "", role: "alert", children: /* @__PURE__ */ jsxRuntime.jsx(reactFancy.Callout, { color: "danger", children: labels.nothingProcessing }) }) : null,
       !jobsError && shown.length ? /* @__PURE__ */ jsxRuntime.jsxs(reactFancy.Table, { children: [
         /* @__PURE__ */ jsxRuntime.jsx(reactFancy.Table.Head, { children: /* @__PURE__ */ jsxRuntime.jsxs(reactFancy.Table.Row, { children: [
           /* @__PURE__ */ jsxRuntime.jsx(reactFancy.Table.Column, { label: labels.ingestColumns.source }),

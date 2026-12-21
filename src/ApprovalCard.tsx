@@ -36,16 +36,16 @@ export interface ApprovalCardProps {
   partViewProps?: Omit<PartViewProps, "part">;
 }
 
-const TONE_COLOR: Record<OptionTone, ButtonColor> = { positive: "emerald", negative: "red", neutral: "zinc" };
+const TONE_COLOR: Record<OptionTone, ButtonColor> = { positive: "success", negative: "danger", neutral: "zinc" };
 
 const STATE_COLOR: Record<string, ButtonColor> = {
-  pending: "amber",
-  deciding: "amber",
-  approved: "emerald",
-  edited: "emerald",
-  applied: "emerald",
+  pending: "warning",
+  deciding: "warning",
+  approved: "success",
+  edited: "success",
+  applied: "success",
   rejected: "zinc",
-  "apply-failed": "red",
+  "apply-failed": "danger",
   withdrawn: "zinc",
   expired: "zinc",
 };

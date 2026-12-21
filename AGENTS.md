@@ -12,7 +12,7 @@ npx fancy-chat-check-install
 ```
 
 - **Peers:** `@particle-academy/fancy-chat-js >=0.3.1 <2.0`,
-  `@particle-academy/react-fancy >=6.28.0 <7.0`, `react ^19`, `react-dom ^19`.
+  `@particle-academy/react-fancy >=6.33.0 <7.0.0`, `react ^19`, `react-dom ^19`.
   Optional: `@particle-academy/fancy-echarts` (for `./charts`) and
   `@particle-academy/prism-graph` (types for `./knowledge`).
 - **Node:** `>=22`.

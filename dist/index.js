@@ -565,15 +565,15 @@ function PartView(props) {
       return /* @__PURE__ */ jsx("div", { ...handle, "data-fancy-chat-part-unknown": "", children: /* @__PURE__ */ jsx(Badge, { color: "zinc", variant: "outline", size: "sm", title: labels.unknownPart, children: partToText(part, registry) }) });
   }
 }
-var TONE_COLOR = { positive: "emerald", negative: "red", neutral: "zinc" };
+var TONE_COLOR = { positive: "success", negative: "danger", neutral: "zinc" };
 var STATE_COLOR = {
-  pending: "amber",
-  deciding: "amber",
-  approved: "emerald",
-  edited: "emerald",
-  applied: "emerald",
+  pending: "warning",
+  deciding: "warning",
+  approved: "success",
+  edited: "success",
+  applied: "success",
   rejected: "zinc",
-  "apply-failed": "red",
+  "apply-failed": "danger",
   withdrawn: "zinc",
   expired: "zinc"
 };
@@ -630,7 +630,7 @@ function ApprovalCard(props) {
           pending && typedHint ? /* @__PURE__ */ jsx("div", { "data-fancy-chat-approval-typed-hint": "", children: typedHint }) : null,
           pending && !actionable ? /* @__PURE__ */ jsx(Text, { className: "text-xs", children: labels.approvalWaiting }) : null,
           busy ? /* @__PURE__ */ jsx(Text, { className: "text-xs", "aria-live": "polite", children: labels.approvalDeciding }) : null,
-          record.state === "apply-failed" && record.error ? /* @__PURE__ */ jsx(Text, { className: "text-xs text-red-600", children: record.error }) : null
+          record.state === "apply-failed" && record.error ? /* @__PURE__ */ jsx(Text, { className: "text-xs text-[color:var(--fancy-error,var(--color-red-600))]", children: record.error }) : null
         ] }) }),
         pending ? /* @__PURE__ */ jsx(Card.Footer, { children: /* @__PURE__ */ jsx("div", { className: "flex flex-wrap gap-2", children: options.map(({ option, tone, decision }) => /* @__PURE__ */ jsx(
           Button,
@@ -688,7 +688,7 @@ function QuestionForm(props) {
       "aria-busy": busy || void 0,
       children: /* @__PURE__ */ jsxs(Card, { children: [
         /* @__PURE__ */ jsx(Card.Header, { children: /* @__PURE__ */ jsxs("div", { className: "flex flex-wrap items-center gap-2", children: [
-          /* @__PURE__ */ jsx(Badge, { color: open ? "amber" : "emerald", variant: "soft", size: "sm", children: open ? labels.question : labels.questionAnswered }),
+          /* @__PURE__ */ jsx(Badge, { color: open ? "warning" : "success", variant: "soft", size: "sm", children: open ? labels.question : labels.questionAnswered }),
           /* @__PURE__ */ jsx("span", { className: "font-medium", children: question.prompt })
         ] }) }),
         open ? /* @__PURE__ */ jsxs(Fragment, { children: [
@@ -727,20 +727,20 @@ function ThinkingBlock({ entry, expanded, onExpandedChange, labels: l }) {
   const [open, setOpen] = useExpanded(expanded, onExpandedChange);
   return /* @__PURE__ */ jsxs("div", { "data-fancy-chat-thinking": entry.thinkingId ?? entry.runId, "data-fancy-chat-thinking-live": entry.live ? "true" : "false", className: "flex flex-col gap-1", children: [
     /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-2", children: [
-      /* @__PURE__ */ jsx(Badge, { color: entry.live ? "violet" : "zinc", variant: "soft", size: "sm", dot: entry.live, children: entry.live ? labels.thinkingLive : labels.thinking }),
+      /* @__PURE__ */ jsx(Badge, { color: entry.live ? "accent" : "zinc", variant: "soft", size: "sm", dot: entry.live, children: entry.live ? labels.thinkingLive : labels.thinking }),
       /* @__PURE__ */ jsx(Button, { size: "xs", variant: "ghost", "data-fancy-chat-thinking-toggle": "", "aria-expanded": open, onClick: () => setOpen(!open), children: open ? labels.hideThinking : labels.showThinking })
     ] }),
-    open ? /* @__PURE__ */ jsx("div", { "data-fancy-chat-thinking-text": "", className: "border-l-2 border-zinc-200 pl-3 text-sm opacity-80 dark:border-zinc-700", children: /* @__PURE__ */ jsx(ContentRenderer, { value: entry.text, format: "markdown", streaming: entry.live }) }) : null
+    open ? /* @__PURE__ */ jsx("div", { "data-fancy-chat-thinking-text": "", className: "border-l-2 border-[color:var(--fancy-border,var(--color-zinc-200))] pl-3 text-sm opacity-80 dark:border-[color:var(--fancy-border-dark,var(--color-zinc-700))]", children: /* @__PURE__ */ jsx(ContentRenderer, { value: entry.text, format: "markdown", streaming: entry.live }) }) : null
   ] });
 }
 function ToolOutput({ text, language, failure, cut, labels }) {
   const code = language !== null && language !== "" && language !== "text";
-  return /* @__PURE__ */ jsxs("div", { "data-fancy-chat-tool-output": "", "data-fancy-chat-tool-output-language": language ?? void 0, className: failure ? "rounded border border-red-200 p-2 dark:border-red-900" : void 0, children: [
-    code ? /* @__PURE__ */ jsx(CodeBlock, { code: text, language }) : /* @__PURE__ */ jsx(Text, { className: `whitespace-pre-wrap break-words font-mono text-xs ${failure ? "text-red-700 dark:text-red-400" : ""}`, children: text }),
+  return /* @__PURE__ */ jsxs("div", { "data-fancy-chat-tool-output": "", "data-fancy-chat-tool-output-language": language ?? void 0, className: failure ? "rounded border border-[color:var(--fancy-p-danger-200,var(--color-red-200))] p-2 dark:border-[color:var(--fancy-p-danger-900,var(--color-red-900))]" : void 0, children: [
+    code ? /* @__PURE__ */ jsx(CodeBlock, { code: text, language }) : /* @__PURE__ */ jsx(Text, { className: `whitespace-pre-wrap break-words font-mono text-xs ${failure ? "text-[color:var(--fancy-p-danger-700,var(--color-red-700))] dark:text-[color:var(--fancy-error-dark,var(--color-red-400))]" : ""}`, children: text }),
     cut ? /* @__PURE__ */ jsx(Text, { "data-fancy-chat-tool-output-truncated": "", className: "mt-1 text-xs opacity-70", children: labels.toolOutputTruncated }) : null
   ] });
 }
-var OUTCOME_COLOR = { running: "sky", ok: "emerald", failure: "red", refusal: "zinc" };
+var OUTCOME_COLOR = { running: "info", ok: "success", failure: "danger", refusal: "zinc" };
 function ToolRow({ entry, expanded, onExpandedChange, onRetry, renderOutput, resolveOutput, maxOutputChars = 4e3, labels: l }) {
   const labels = mergeLabels(l);
   const [open, setOpen] = useExpanded(expanded, onExpandedChange);
@@ -791,7 +791,7 @@ function ToolRow({ entry, expanded, onExpandedChange, onRetry, renderOutput, res
     ] }) : null,
     showOutput && shown !== null ? /* @__PURE__ */ jsx(ToolOutput, { text: shown, language, failure, cut, labels }) : null,
     open && loaded.status === "loading" ? /* @__PURE__ */ jsx(Text, { "data-fancy-chat-tool-output-loading": "", className: "text-xs opacity-70", children: labels.toolOutputLoading }) : null,
-    open && loaded.status === "error" ? /* @__PURE__ */ jsx(Text, { "data-fancy-chat-tool-output-error": "", className: "text-xs text-red-600", children: labels.toolOutputError }) : null,
+    open && loaded.status === "error" ? /* @__PURE__ */ jsx(Text, { "data-fancy-chat-tool-output-error": "", className: "text-xs text-[color:var(--fancy-error,var(--color-red-600))]", children: labels.toolOutputError }) : null,
     open ? /* @__PURE__ */ jsxs("div", { "data-fancy-chat-tool-args": "", children: [
       /* @__PURE__ */ jsx(CodeBlock, { code: JSON.stringify(entry.args, null, 2), language: "json", title: labels.toolArgs }),
       renderOutput ? renderOutput(entry) : null
@@ -804,7 +804,7 @@ function PlanRow({ entry, onShowApproval, labels: l }) {
   const doing = entry.steps.find((s) => s.status === "running" || s.status === "held");
   return /* @__PURE__ */ jsxs("div", { "data-fancy-chat-plan": entry.runId, className: "flex flex-col gap-1 text-sm", children: [
     /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-2", children: [
-      /* @__PURE__ */ jsx(Badge, { color: "indigo", variant: "soft", size: "sm", children: labels.plan(done, entry.steps.length) }),
+      /* @__PURE__ */ jsx(Badge, { color: "accent", variant: "soft", size: "sm", children: labels.plan(done, entry.steps.length) }),
       doing ? /* @__PURE__ */ jsx(Text, { className: "text-xs", children: doing.title }) : null
     ] }),
     /* @__PURE__ */ jsx("ol", { className: "flex flex-col gap-0.5 pl-4", children: entry.steps.map((s) => /* @__PURE__ */ jsxs("li", { "data-fancy-chat-plan-step": s.id, "data-fancy-chat-plan-step-status": s.status, "data-fancy-chat-plan-step-owner": s.owner, children: [
@@ -814,7 +814,7 @@ function PlanRow({ entry, onShowApproval, labels: l }) {
   ] });
 }
 var isTool = (e) => "toolCallId" in e;
-var TONE = { neutral: "zinc", running: "sky", ok: "emerald", failure: "red", refusal: "zinc" };
+var TONE = { neutral: "zinc", running: "info", ok: "success", failure: "danger", refusal: "zinc" };
 function ActivityTimeline({ id, entries, running, expanded, onExpandedChange, toolRowProps, labels: l }) {
   const labels = mergeLabels(l);
   const [toggled, setToggled] = useState(null);
@@ -831,7 +831,7 @@ function ActivityTimeline({ id, entries, running, expanded, onExpandedChange, to
   const summary = labels.activitySummary(tools.length, (totalMs / 1e3).toFixed(1), failed, exact);
   return /* @__PURE__ */ jsxs("div", { "data-fancy-chat-activity": id, "data-fancy-chat-activity-expanded": open ? "true" : "false", "data-fancy-chat-activity-running": running ? "true" : "false", className: "flex flex-col gap-1", children: [
     /* @__PURE__ */ jsxs("div", { className: "flex flex-wrap items-center gap-2 text-sm", children: [
-      /* @__PURE__ */ jsx(Badge, { color: failed > 0 ? "red" : running ? "sky" : "zinc", variant: "soft", size: "sm", dot: running, children: /* @__PURE__ */ jsx("span", { "data-fancy-chat-activity-summary": "", children: summary }) }),
+      /* @__PURE__ */ jsx(Badge, { color: failed > 0 ? "danger" : running ? "info" : "zinc", variant: "soft", size: "sm", dot: running, children: /* @__PURE__ */ jsx("span", { "data-fancy-chat-activity-summary": "", children: summary }) }),
       /* @__PURE__ */ jsx(Button, { size: "xs", variant: "ghost", "data-fancy-chat-activity-toggle": "", "aria-expanded": open, onClick: () => set(!open), children: open ? labels.hideActivity : labels.showActivity })
     ] }),
     !open && failedTools.length > 0 ? (
@@ -853,7 +853,7 @@ function ModelError({ turn, onRetry, labels: l }) {
   if (turn.state !== "settled" || turn.outcome !== "failed" && turn.outcome !== "refused") return null;
   const failed = turn.outcome === "failed";
   return /* @__PURE__ */ jsxs("div", { "data-fancy-chat-turn-error": turn.turnId, "data-fancy-chat-turn-error-tone": failed ? "failure" : "neutral", role: "status", className: "flex flex-wrap items-center gap-2 text-sm", children: [
-    /* @__PURE__ */ jsx(Badge, { color: failed ? "red" : "zinc", variant: "soft", size: "sm", children: failed ? labels.turnFailed(turn.reason) : labels.turnRefused }),
+    /* @__PURE__ */ jsx(Badge, { color: failed ? "danger" : "zinc", variant: "soft", size: "sm", children: failed ? labels.turnFailed(turn.reason) : labels.turnRefused }),
     failed && onRetry ? /* @__PURE__ */ jsx(Button, { size: "xs", "data-fancy-chat-turn-retry": "", onClick: () => onRetry(turn.turnId), children: labels.turnRetry }) : null
   ] });
 }
@@ -884,7 +884,7 @@ function UndoCountdown({ entry, onRevert, now: fixedNow, tickMs = 250, totalMs, 
     else setBusy(false);
   };
   return /* @__PURE__ */ jsxs("div", { "data-fancy-chat-undo": entry.actionId, "data-fancy-chat-undo-state": entry.state, "data-fancy-chat-undo-remaining": remainingMs, className: "flex flex-wrap items-center gap-2 text-sm", children: [
-    /* @__PURE__ */ jsx(Badge, { color: entry.state === "reverted" ? "zinc" : entry.state === "committed" ? "emerald" : "amber", variant: "soft", size: "sm", children: entry.state === "open" ? labels.undoOpen(seconds) : entry.state === "committed" ? labels.undoCommitted : labels.undoReverted }),
+    /* @__PURE__ */ jsx(Badge, { color: entry.state === "reverted" ? "zinc" : entry.state === "committed" ? "success" : "warning", variant: "soft", size: "sm", children: entry.state === "open" ? labels.undoOpen(seconds) : entry.state === "committed" ? labels.undoCommitted : labels.undoReverted }),
     /* @__PURE__ */ jsx(Text, { children: entry.label }),
     entry.state === "open" && totalMs ? /* @__PURE__ */ jsx(Progress, { value: Math.max(0, Math.min(100, Math.round(remainingMs / totalMs * 100))), size: "sm" }) : null,
     entry.state === "open" && onRevert ? /* @__PURE__ */ jsx(Button, { size: "xs", "data-fancy-chat-undo-revert": "", disabled: !canRevert || busy, onClick: revert, children: labels.undoRevert }) : null
@@ -1262,8 +1262,8 @@ function AgentComposer(props) {
         labels: { stop: labels.stop }
       }
     ),
-    typed ? /* @__PURE__ */ jsx("div", { "data-fancy-chat-typed-approval": typed.decision, role: "status", className: "mt-1 text-xs text-amber-700 dark:text-amber-400", children: labels.typedApproval(typed.decision) }) : null,
-    outcomeText ? /* @__PURE__ */ jsx("div", { "data-fancy-chat-send-outcome": "", "data-fancy-chat-delivery": outcome?.delivery, role: "status", className: outcome?.delivery === "failed" ? "mt-1 text-xs text-red-600 dark:text-red-400" : "mt-1 text-xs opacity-70", children: outcomeText }) : null
+    typed ? /* @__PURE__ */ jsx("div", { "data-fancy-chat-typed-approval": typed.decision, role: "status", className: "mt-1 text-xs text-[color:var(--fancy-p-warning-700,var(--color-amber-700))] dark:text-[color:var(--fancy-p-warning-400,var(--color-amber-400))]", children: labels.typedApproval(typed.decision) }) : null,
+    outcomeText ? /* @__PURE__ */ jsx("div", { "data-fancy-chat-send-outcome": "", "data-fancy-chat-delivery": outcome?.delivery, role: "status", className: outcome?.delivery === "failed" ? "mt-1 text-xs text-[color:var(--fancy-error,var(--color-red-600))] dark:text-[color:var(--fancy-error-dark,var(--color-red-400))]" : "mt-1 text-xs opacity-70", children: outcomeText }) : null
   ] });
 }
 
@@ -1380,9 +1380,9 @@ function QueueBar(props) {
   const { messages, onUnsend, onSendAll, onDiscardAll, onSendNow, onInterruptAndSend, queuedAt, now, sendNowAfterMs = 12e4 } = props;
   const labels = mergeLabels(props.labels);
   if (messages.length === 0) return null;
-  return /* @__PURE__ */ jsxs("div", { "data-fancy-chat-queue": "", "data-fancy-chat-queue-count": messages.length, className: "flex flex-col gap-1 rounded-md border border-zinc-200 p-2 text-sm dark:border-zinc-700", children: [
+  return /* @__PURE__ */ jsxs("div", { "data-fancy-chat-queue": "", "data-fancy-chat-queue-count": messages.length, className: "flex flex-col gap-1 rounded-md border border-[color:var(--fancy-border,var(--color-zinc-200))] p-2 text-sm dark:border-[color:var(--fancy-border-dark,var(--color-zinc-700))]", children: [
     /* @__PURE__ */ jsxs("div", { className: "flex flex-wrap items-center gap-2", children: [
-      /* @__PURE__ */ jsx(Badge, { color: "amber", variant: "soft", size: "sm", children: labels.queued(messages.length) }),
+      /* @__PURE__ */ jsx(Badge, { color: "warning", variant: "soft", size: "sm", children: labels.queued(messages.length) }),
       onSendAll ? /* @__PURE__ */ jsx(Button, { size: "xs", "data-fancy-chat-queue-send-all": "", onClick: onSendAll, children: labels.queueSendAll }) : null,
       onDiscardAll ? /* @__PURE__ */ jsx(Button, { size: "xs", variant: "ghost", "data-fancy-chat-queue-discard": "", onClick: onDiscardAll, children: labels.queueDiscard }) : null
     ] }),
@@ -1394,7 +1394,7 @@ function QueueBar(props) {
       return /* @__PURE__ */ jsxs("li", { "data-fancy-chat-queued": m.id, className: "flex items-center gap-2", children: [
         /* @__PURE__ */ jsx(Text, { className: "min-w-0 flex-1 truncate", children: text }),
         canSendNow ? /* @__PURE__ */ jsx(Button, { size: "xs", "data-fancy-chat-queue-send-now": m.id, onClick: () => onSendNow?.(m.id), children: labels.queueSendNow }) : null,
-        onInterruptAndSend ? /* @__PURE__ */ jsx(Button, { size: "xs", color: "amber", "data-fancy-chat-queue-interrupt": m.id, onClick: () => onInterruptAndSend(m.id), children: labels.queueInterrupt }) : null,
+        onInterruptAndSend ? /* @__PURE__ */ jsx(Button, { size: "xs", color: "warning", "data-fancy-chat-queue-interrupt": m.id, onClick: () => onInterruptAndSend(m.id), children: labels.queueInterrupt }) : null,
         /* @__PURE__ */ jsx(Button, { size: "xs", variant: "ghost", "data-fancy-chat-queue-unsend": m.id, onClick: () => onUnsend(m.id), children: labels.queueUnsend })
       ] }, m.id);
     }) })

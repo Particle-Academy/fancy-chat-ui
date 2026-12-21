@@ -72,7 +72,7 @@ export function QuestionForm(props: QuestionFormProps): ReactNode {
       <Card>
         <Card.Header>
           <div className="flex flex-wrap items-center gap-2">
-            <Badge color={open ? "amber" : "emerald"} variant="soft" size="sm">
+            <Badge color={open ? "warning" : "success"} variant="soft" size="sm">
               {open ? labels.question : labels.questionAnswered}
             </Badge>
             <span className="font-medium">{question.prompt}</span>

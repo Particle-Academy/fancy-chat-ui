@@ -58,8 +58,8 @@ implements the fancy-chat-js contract.
 
 - Run `npx fancy-chat-check-install` after installing (and in CI): it exits 1 and
   names every `@particle-academy` package whose entry files are missing.
-- This package peers on `@particle-academy/react-fancy >=6.28.0 <7` (PromptInput
-  `attachments`), and optionally on `@particle-academy/prism-graph >=0.3.0 <2.0` for
+- This package peers on `@particle-academy/react-fancy >=6.33.0 <7.0.0` (the
+  intent colours), and optionally on `@particle-academy/prism-graph >=0.3.0 <2.0` for
   the `./knowledge` types: add it as a dev dependency if you type-check against them.
 
 ## Use

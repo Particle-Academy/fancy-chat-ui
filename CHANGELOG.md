@@ -8,8 +8,18 @@ version number is not a stability promise until 1.0; read the entry.
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-21
+
 ### Changed
 
+- **BREAKING: needs `@particle-academy/react-fancy` 6.33.0 or newer** (peer range `>=6.33.0 <7.0.0`, was `>=6.28.0 <7.0`), the release that added the intent colours used below. **To do:** `npm install @particle-academy/react-fancy@^6.33.0` before or with this upgrade. No prop changed.
+- **Every colour follows the theme.** The surfaces passed fixed hues to react-fancy, which a theme cannot restyle. They now pass intents: approved, answered, accepted and done are `success`; failures and rejecting options are `danger`; pending approvals, open questions, the queue and the undo window are `warning`; running and queued work is `info`; live thinking and the plan badge are `accent`.
+
+  **What looks different by default:**
+  - Running tools, a running activity summary, and queued or running documents in the knowledge explorer move from sky to blue.
+  - The plan badge moves from indigo to violet.
+
+  Everything else paints the same hue as before until a theme sets `--fancy-p-*`.
 - **Palette colour classes read `--fancy-*` tokens.** Each class became the react-fancy semantic role whose default it already was (`--fancy-text-muted`, `--fancy-surface-dark`, ...) or the tier-1 primitive for its step (`--fancy-p-neutral-200`, added in react-fancy). The fallback is the exact colour the class painted. **Nothing to do:** with no token set, nothing changes. Set the tokens to retheme this package along with the rest of the kit.
 - Use Vitest, jsdom and a local React createRoot/act test harness; remove testing-library development dependencies without changing assertions or test counts.
 

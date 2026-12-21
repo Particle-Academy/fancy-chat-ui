@@ -98,7 +98,7 @@ export interface FactsExplorerProps {
   className?: string;
 }
 
-const STATUS_COLOR: Record<FactStatus, ButtonColor> = { accepted: "emerald", proposed: "amber", belief: "zinc" };
+const STATUS_COLOR: Record<FactStatus, ButtonColor> = { accepted: "success", proposed: "warning", belief: "zinc" };
 
 export { defaultFormatDate };
 
@@ -120,7 +120,7 @@ function ErrorLine({ text, area }: { text: string; area: string }) {
   if (!text) return null;
   return (
     <div data-fancy-chat-knowledge-error={area}>
-      <Callout color="red">{text}</Callout>
+      <Callout color="danger">{text}</Callout>
     </div>
   );
 }
@@ -327,7 +327,7 @@ export function FactsExplorer(props: FactsExplorerProps): ReactNode {
                       </Button>
                       {canDecide && f.status === "proposed" ? (
                         <>
-                          <Button size="xs" color="emerald" data-fancy-chat-fact-accept={f.id} data-fancy-chat-human-only="" disabled={busy !== null} onClick={() => void decide(f, onAccept)}>
+                          <Button size="xs" color="success" data-fancy-chat-fact-accept={f.id} data-fancy-chat-human-only="" disabled={busy !== null} onClick={() => void decide(f, onAccept)}>
                             {labels.accept}
                           </Button>
                           <Button size="xs" variant="ghost" data-fancy-chat-fact-reject={f.id} data-fancy-chat-human-only="" disabled={busy !== null} onClick={() => void decide(f, onReject)}>
@@ -398,7 +398,7 @@ export function FactsExplorer(props: FactsExplorerProps): ReactNode {
                       {versions.map((v) => {
                         const current = v.id === open.id;
                         return (
-                          <Timeline.Item key={v.id} color={current ? "emerald" : "zinc"} active={current}>
+                          <Timeline.Item key={v.id} color={current ? "success" : "zinc"} active={current}>
                             <div data-fancy-chat-fact-version={v.id} data-fancy-chat-fact-version-current={current ? "true" : "false"} className="flex flex-col">
                               <Text className="whitespace-pre-wrap break-words">{v.object}</Text>
                               <Text className="text-xs opacity-70">

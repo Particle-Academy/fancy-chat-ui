@@ -88,7 +88,7 @@ reads prism-graph's TYPES (`import type` only: a runtime import would pull its
 
 ## Dev dependencies
 
-`@particle-academy/react-fancy` (`^6.28.0`) and `@particle-academy/fancy-chat-js`
+`@particle-academy/react-fancy` (`^6.33.0`) and `@particle-academy/fancy-chat-js`
 (`^0.3.1`) come from npm. If a git pin is ever needed again, it must be HTTPS
 (`git+https://github.com/Particle-Academy/<repo>.git#<40-char sha>`; never SSH, which a
 CI runner cannot clone), and a git pin of a package that builds in `prepare` fails

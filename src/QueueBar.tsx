@@ -37,7 +37,7 @@ export function QueueBar(props: QueueBarProps): ReactNode {
   return (
     <div data-fancy-chat-queue="" data-fancy-chat-queue-count={messages.length} className="flex flex-col gap-1 rounded-md border border-[color:var(--fancy-border,var(--color-zinc-200))] p-2 text-sm dark:border-[color:var(--fancy-border-dark,var(--color-zinc-700))]">
       <div className="flex flex-wrap items-center gap-2">
-        <Badge color="amber" variant="soft" size="sm">
+        <Badge color="warning" variant="soft" size="sm">
           {labels.queued(messages.length)}
         </Badge>
         {onSendAll ? (
@@ -66,7 +66,7 @@ export function QueueBar(props: QueueBarProps): ReactNode {
                 </Button>
               ) : null}
               {onInterruptAndSend ? (
-                <Button size="xs" color="amber" data-fancy-chat-queue-interrupt={m.id} onClick={() => onInterruptAndSend(m.id)}>
+                <Button size="xs" color="warning" data-fancy-chat-queue-interrupt={m.id} onClick={() => onInterruptAndSend(m.id)}>
                   {labels.queueInterrupt}
                 </Button>
               ) : null}

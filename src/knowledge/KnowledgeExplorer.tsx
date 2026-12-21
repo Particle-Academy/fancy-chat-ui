@@ -122,7 +122,7 @@ export interface KnowledgeExplorerProps {
   factsLabels?: FactsExplorerProps["labels"];
 }
 
-const DISPLAY_COLOR: Record<IngestDisplay, ButtonColor> = { done: "emerald", failed: "red", queued: "sky", running: "sky", unknown: "zinc" };
+const DISPLAY_COLOR: Record<IngestDisplay, ButtonColor> = { done: "success", failed: "danger", queued: "info", running: "info", unknown: "zinc" };
 
 function errorText(r: Read<unknown>, labels: KnowledgeLabels): string {
   if (r.ok) return "";
@@ -143,7 +143,7 @@ function ErrorLine({ text, area }: { text: string; area: string }) {
   if (!text) return null;
   return (
     <div data-fancy-chat-knowledge-error={area}>
-      <Callout color="red">{text}</Callout>
+      <Callout color="danger">{text}</Callout>
     </div>
   );
 }
@@ -364,7 +364,7 @@ export function KnowledgeExplorer(props: KnowledgeExplorerProps): ReactNode {
           <ErrorLine text={workerError} area="worker" />
           {alarm ? (
             <div data-fancy-chat-knowledge-worker-alarm="" role="alert">
-              <Callout color="red">{labels.nothingProcessing}</Callout>
+              <Callout color="danger">{labels.nothingProcessing}</Callout>
             </div>
           ) : null}
           {!jobsError && shown.length ? (

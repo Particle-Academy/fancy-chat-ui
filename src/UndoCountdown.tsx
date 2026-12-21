@@ -45,7 +45,7 @@ export function UndoCountdown({ entry, onRevert, now: fixedNow, tickMs = 250, to
 
   return (
     <div data-fancy-chat-undo={entry.actionId} data-fancy-chat-undo-state={entry.state} data-fancy-chat-undo-remaining={remainingMs} className="flex flex-wrap items-center gap-2 text-sm">
-      <Badge color={entry.state === "reverted" ? "zinc" : entry.state === "committed" ? "emerald" : "amber"} variant="soft" size="sm">
+      <Badge color={entry.state === "reverted" ? "zinc" : entry.state === "committed" ? "success" : "warning"} variant="soft" size="sm">
         {entry.state === "open" ? labels.undoOpen(seconds) : entry.state === "committed" ? labels.undoCommitted : labels.undoReverted}
       </Badge>
       <Text>{entry.label}</Text>

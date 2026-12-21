@@ -30,7 +30,7 @@ export function ThinkingBlock({ entry, expanded, onExpandedChange, labels: l }: 
   return (
     <div data-fancy-chat-thinking={entry.thinkingId ?? entry.runId} data-fancy-chat-thinking-live={entry.live ? "true" : "false"} className="flex flex-col gap-1">
       <div className="flex items-center gap-2">
-        <Badge color={entry.live ? "violet" : "zinc"} variant="soft" size="sm" dot={entry.live}>
+        <Badge color={entry.live ? "accent" : "zinc"} variant="soft" size="sm" dot={entry.live}>
           {entry.live ? labels.thinkingLive : labels.thinking}
         </Badge>
         <Button size="xs" variant="ghost" data-fancy-chat-thinking-toggle="" aria-expanded={open} onClick={() => setOpen(!open)}>
@@ -88,7 +88,7 @@ function ToolOutput({ text, language, failure, cut, labels }: { text: string; la
   );
 }
 
-const OUTCOME_COLOR: Record<string, ButtonColor> = { running: "sky", ok: "emerald", failure: "red", refusal: "zinc" };
+const OUTCOME_COLOR: Record<string, ButtonColor> = { running: "info", ok: "success", failure: "danger", refusal: "zinc" };
 
 /**
  * A tool call: name, arguments on demand, progress while running, and a
@@ -201,7 +201,7 @@ export function PlanRow({ entry, onShowApproval, labels: l }: PlanRowProps): Rea
   return (
     <div data-fancy-chat-plan={entry.runId} className="flex flex-col gap-1 text-sm">
       <div className="flex items-center gap-2">
-        <Badge color="indigo" variant="soft" size="sm">
+        <Badge color="accent" variant="soft" size="sm">
           {labels.plan(done, entry.steps.length)}
         </Badge>
         {doing ? <Text className="text-xs">{doing.title}</Text> : null}
@@ -241,7 +241,7 @@ export interface ActivityTimelineProps {
   labels?: Partial<ChatLabels>;
 }
 
-const TONE: Record<string, "brand" | "emerald" | "red" | "zinc" | "sky"> = { neutral: "zinc", running: "sky", ok: "emerald", failure: "red", refusal: "zinc" };
+const TONE: Record<string, "brand" | "success" | "danger" | "zinc" | "info"> = { neutral: "zinc", running: "info", ok: "success", failure: "danger", refusal: "zinc" };
 
 /**
  * A run's activity on react-fancy's Timeline: expanded while running, then
@@ -265,7 +265,7 @@ export function ActivityTimeline({ id, entries, running, expanded, onExpandedCha
   return (
     <div data-fancy-chat-activity={id} data-fancy-chat-activity-expanded={open ? "true" : "false"} data-fancy-chat-activity-running={running ? "true" : "false"} className="flex flex-col gap-1">
       <div className="flex flex-wrap items-center gap-2 text-sm">
-        <Badge color={failed > 0 ? "red" : running ? "sky" : "zinc"} variant="soft" size="sm" dot={running}>
+        <Badge color={failed > 0 ? "danger" : running ? "info" : "zinc"} variant="soft" size="sm" dot={running}>
           <span data-fancy-chat-activity-summary="">{summary}</span>
         </Badge>
         <Button size="xs" variant="ghost" data-fancy-chat-activity-toggle="" aria-expanded={open} onClick={() => set(!open)}>
@@ -317,7 +317,7 @@ export function ModelError({ turn, onRetry, labels: l }: ModelErrorProps): React
   const failed = turn.outcome === "failed";
   return (
     <div data-fancy-chat-turn-error={turn.turnId} data-fancy-chat-turn-error-tone={failed ? "failure" : "neutral"} role="status" className="flex flex-wrap items-center gap-2 text-sm">
-      <Badge color={failed ? "red" : "zinc"} variant="soft" size="sm">
+      <Badge color={failed ? "danger" : "zinc"} variant="soft" size="sm">
         {failed ? labels.turnFailed(turn.reason) : labels.turnRefused}
       </Badge>
       {failed && onRetry ? (

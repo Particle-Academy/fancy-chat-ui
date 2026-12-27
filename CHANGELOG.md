@@ -8,6 +8,11 @@ version number is not a stability promise until 1.0; read the entry.
 
 ## [Unreleased]
 
+### Fixed
+
+- **A message author with an empty or blank `label` shows its id.** The name was
+  empty before. Nothing to do.
+
 ## [0.6.0] - 2026-12-21
 
 ### Changed

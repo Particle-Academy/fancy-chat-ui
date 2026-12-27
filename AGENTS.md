@@ -107,6 +107,11 @@ key; MCP id `fancy-ui`). This package is listed there: find it with
 
 ## Traps
 
+- **An author's `label` is a display name, not proof of who it is.** The backend
+  chooses it, so it can match a person's name or another agent's. `AgentThread`
+  shows it as plain text and falls back to the id when it is blank. Anywhere the
+  person decides something because of who asked, such as an approval, show the id
+  or kind beside it.
 - **Decisions carry no actor.** `decide` sends `{ optionId, note? }`; the server
   resolves the actor. Do not try to pass one.
 - **Attachments are uploaded by the host.** `onSend` receives `attachments` with

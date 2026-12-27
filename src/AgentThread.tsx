@@ -310,7 +310,7 @@ export function AgentThread(props: AgentThreadProps): ReactNode {
     const message: ChatMessageData = {
       id: m.id,
       role: m.role,
-      ...(m.author ? { author: { name: m.author.label ?? m.author.id } } : {}),
+      ...(m.author ? { author: { name: m.author.label?.trim() ? m.author.label : m.author.id } } : {}),
       content: "",
       createdAt: timeOf?.(m) ?? "",
       status,

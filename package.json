@@ -103,6 +103,12 @@
     },
     "@particle-academy/prism-graph": {
       "optional": true
+    },
+    "@particle-academy/react-fancy": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
     }
   },
   "devDependencies": {

@@ -210,6 +210,7 @@ const MUTATIONS = [
   ["the transport needs EventSource", "src/transport.ts", "(globalThis as { EventSource?: typeof EventSource }).EventSource;", "EventSource;"],
   ["the transport reads a streaming body", "src/transport.ts", "const text = await res.text();", "const text = res.body ? await res.text() : \"\";"],
   ["stop leaves the held poll open", "src/transport.ts", "        abort.abort();\n", ""],
+  ["react-dom forced on a native app", "package.json", '    "react-dom": {\n      "optional": true\n    }', '    "react-dom": {\n      "optional": false\n    }'],
   ["the root entry loses an export", "src/index.ts", 'export { sendOutcomeOf } from "./sendOutcome";\n', ""],
 ];
 

@@ -16,7 +16,8 @@ npx fancy-chat-check-install
 
 - **Peers:** `@particle-academy/fancy-chat-js >=0.3.1 <2.0` and `react ^19`.
   For every entry except `./core` also `@particle-academy/react-fancy >=6.39.0 <7.0.0`
-  and `react-dom ^19`.
+  and `react-dom ^19`: they are optional peers, so npm does not add them by itself.
+  "Cannot find package '@particle-academy/react-fancy'" means they were not installed.
   Optional: `@particle-academy/fancy-echarts` (for `./charts`) and
   `@particle-academy/prism-graph` (types for `./knowledge`).
 - **Node:** `>=22`.

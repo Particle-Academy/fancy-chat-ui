@@ -1,13 +1,10 @@
 import type { ReactNode } from "react";
 import { Badge, Button, Text } from "@particle-academy/react-fancy";
-import { partToText, type MessageEntry, type ThreadState } from "@particle-academy/fancy-chat-js";
+import { partToText, type MessageEntry } from "@particle-academy/fancy-chat-js";
 
 import { mergeLabels, type ChatLabels } from "./labels";
 
-/** The human's messages waiting behind a running turn, oldest first. */
-export function queuedMessages(state: ThreadState): MessageEntry[] {
-  return state.messages.filter((m) => m.delivery === "queued" && !m.retracted);
-}
+export { queuedMessages } from "./queue";
 
 export interface QueueBarProps {
   /** Usually `queuedMessages(state)`. */

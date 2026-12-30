@@ -2,7 +2,7 @@ import { ChatEvent, Part, AnswerDraft, ThreadState, Row, Gap, Decision, Approval
 import { C as ChatLabels, a as PartViewProps } from './PartView-DWzAn_Qb.js';
 export { D as DEFAULT_LABELS, b as PartRenderContext, P as PartRenderer, c as PartView, R as RefResolver, m as mergeLabels } from './PartView-DWzAn_Qb.js';
 import { ReactNode } from 'react';
-import { PromptTriggerItem, PromptTrigger, PromptDraft, PromptAttachment, PromptCmd, PromptMention } from '@particle-academy/react-fancy';
+import { PromptDraft, PromptAttachment, PromptCmd, PromptMention, PromptTrigger } from '@particle-academy/react-fancy';
 
 type TransportMode = "sse" | "poll" | "interval";
 /** `idle` and `paused` are interval mode's: nothing runs, or the tab is hidden. */
@@ -205,6 +205,10 @@ interface ApprovalDecisionInput {
     /** For an `edit` option: the human's edited proposal, passed to the server as is. */
     edited?: unknown;
 }
+interface QuestionAnswerInput extends AnswerDraft {
+    questionId: string;
+}
+
 interface ApprovalCardProps {
     record: ApprovalRecord;
     /**
@@ -232,9 +236,6 @@ interface ApprovalCardProps {
  */
 declare function ApprovalCard(props: ApprovalCardProps): ReactNode;
 
-interface QuestionAnswerInput extends AnswerDraft {
-    questionId: string;
-}
 interface QuestionFormProps {
     question: QuestionRecord;
     /** Controlled: the host keeps a draft per question (and across threads). */
@@ -334,13 +335,69 @@ interface ModelErrorProps {
  */
 declare function ModelError({ turn, onRetry, labels: l }: ModelErrorProps): ReactNode;
 
+/**
+ * The composer's data, described without react-fancy, so that nothing `./core`
+ * reaches imports an HTML package, not even for a type. Each type is the twin of
+ * a react-fancy one and must stay identical to it: the root entry hands these to
+ * react-fancy's PromptInput. `tests/core/composer-types.ts` stops the type check
+ * when one of them drifts. An alias stays an alias and an interface an interface:
+ * only an alias is assignable to `Record<string, unknown>`.
+ */
+/** Twin of react-fancy `PromptDraftFile`. */
+interface ComposerDraftFile {
+    /** Stable for the life of the draft. */
+    id: string;
+    name: string;
+    /** MIME type, or `""` when it is not known. */
+    type: string;
+    bytes: number;
+    /** The host's handle for the stored bytes. */
+    ref?: string;
+}
+/** Twin of react-fancy `PromptDraftPill`: a paste held as a pill in the text. */
+type ComposerDraftPill = {
+    kind: "text";
+    id: string;
+    text: string;
+    label?: string;
+} | {
+    kind: "image";
+    id: string;
+    label: string;
+    file: ComposerDraftFile;
+};
+/** Twin of react-fancy `PromptDraft`: everything a composer holds, as JSON. */
+interface ComposerDraft {
+    v: 1;
+    text: string;
+    pills: ComposerDraftPill[];
+    attachments: ComposerDraftFile[];
+}
+/** Twin of react-fancy `PromptTriggerItem`: one row in an app-defined picker. */
+type ComposerTriggerItem = {
+    id: string;
+    label: string;
+    description?: string;
+};
+/** Twin of react-fancy `PromptTrigger`: a character, its source, and the text a chosen item becomes. */
+type ComposerTrigger = {
+    /** ONE character that opens the picker. */
+    char: string;
+    /** The picker's accessible name and header. Defaults to the character. */
+    label?: string;
+    search: (query: string) => ComposerTriggerItem[] | Promise<ComposerTriggerItem[]>;
+    serialize?: (item: ComposerTriggerItem) => string;
+    /** Open only at the start of the input or after white space. Default true. */
+    wordStart?: boolean;
+};
+
 /** What a chosen item becomes in the message text: `[kind:target|label]`. */
 interface PillRef {
     kind: string;
     target: string;
     label: string;
 }
-interface TriggerDefinition<T = PromptTriggerItem> {
+interface TriggerDefinition<T = ComposerTriggerItem> {
     /** One character, e.g. `@ # / $ &` or a backtick. */
     char: string;
     label?: string;
@@ -349,9 +406,9 @@ interface TriggerDefinition<T = PromptTriggerItem> {
     /** The app's source. Async is fine; a stale answer is dropped by PromptInput. */
     search: (query: string) => T[] | Promise<T[]>;
     /** Map one of the source's items to a picker row. Default: the item is already a row. */
-    toItem?: (item: T) => PromptTriggerItem;
+    toItem?: (item: T) => ComposerTriggerItem;
     /** The pill target for an item. Default: the row id. */
-    toTarget?: (item: PromptTriggerItem) => string;
+    toTarget?: (item: ComposerTriggerItem) => string;
     wordStart?: boolean;
 }
 /** `[kind:target|label]`, the pill grammar the markup policy resolves. */
@@ -359,7 +416,7 @@ declare function serializePill(ref: PillRef): string;
 interface TriggerRegistry {
     register<T>(definition: TriggerDefinition<T>): TriggerRegistry;
     /** The PromptInput `triggers` for these definitions. */
-    triggers(): PromptTrigger[];
+    triggers(): ComposerTrigger[];
     chars(): string[];
 }
 /**
@@ -405,6 +462,27 @@ interface QuickReply {
     id: string;
     text: string;
 }
+/**
+ * Whether quick replies must stay out of sight: while any turn is unsettled, while
+ * a human decision waits (an approval pending or being decided, a question open),
+ * once the newest message is the human's own, or when the host says so (`hidden`,
+ * for its own decision states such as an approval-queue modal).
+ */
+declare function quickRepliesHidden(state: ThreadState, options?: {
+    hidden?: boolean;
+}): boolean;
+/**
+ * The projected quick replies (fancy-chat-js `state.suggestions`) when they belong
+ * to the newest turn; otherwise none. Reads defensively: a projection from a
+ * fancy-chat-js without the field, or a malformed entry, yields none, and an item
+ * that is not `{ id: string, text: string }` is skipped.
+ */
+declare function suggestionsOf(state: ThreadState): QuickReply[];
+/** A composer draft holding the suggestion's text, for "fill the composer". */
+declare function suggestionDraft(suggestion: QuickReply): ComposerDraft;
+/** The suggestion as an ordinary human message: one plain-text part, nothing else. */
+declare function suggestionMessage(suggestion: QuickReply): SendInput;
+
 interface QuickRepliesProps {
     /** Controlled: the chips to show, in order. Usually `chat.suggestions`. */
     suggestions: readonly QuickReply[];
@@ -423,26 +501,6 @@ interface QuickRepliesProps {
  * on each chip.
  */
 declare function QuickReplies(props: QuickRepliesProps): ReactNode;
-/**
- * Whether quick replies must stay out of sight: while any turn is unsettled, while
- * a human decision waits (an approval pending or being decided, a question open),
- * once the newest message is the human's own, or when the host says so (`hidden`,
- * for its own decision states such as an approval-queue modal).
- */
-declare function quickRepliesHidden(state: ThreadState, options?: {
-    hidden?: boolean;
-}): boolean;
-/**
- * The projected quick replies (fancy-chat-js `state.suggestions`) when they belong
- * to the newest turn; otherwise none. Reads defensively: a projection from a
- * fancy-chat-js without the field, or a malformed entry, yields none, and an item
- * that is not `{ id: string, text: string }` is skipped.
- */
-declare function suggestionsOf(state: ThreadState): QuickReply[];
-/** A composer draft holding the suggestion's text, for "fill the composer". */
-declare function suggestionDraft(suggestion: QuickReply): PromptDraft;
-/** The suggestion as an ordinary human message: one plain-text part, nothing else. */
-declare function suggestionMessage(suggestion: QuickReply): SendInput;
 
 /** What a custom approval renderer gets besides the record. */
 interface ApprovalRenderContext {
@@ -550,7 +608,6 @@ interface AgentThreadProps {
  */
 declare function AgentThread(props: AgentThreadProps): ReactNode;
 
-declare const EMPTY_PROMPT_DRAFT: PromptDraft;
 interface SendOutcome {
     /** A fancy-chat-js delivery state: sent, queued, steered, delivered, failed, dropped, unsent. */
     delivery: string;
@@ -561,6 +618,21 @@ interface SendOutcome {
      */
     messageId?: string;
 }
+/**
+ * The send outcome as it stands NOW: the message's current delivery in the
+ * projection, or the send response while the projection has not caught up.
+ * Null once the message is delivered (it is in the thread; a line saying so is
+ * noise) and for a plain `sent`. A failure has no message and stays until the
+ * next send replaces it.
+ *
+ * `useAgentThread().outcome` is this, kept for you. Call it yourself only if
+ * you hold the outcome in your own state: pass the send response's
+ * `messageId`, or there is nothing to follow and the response is all it shows.
+ */
+declare function sendOutcomeOf(state: ThreadState, sent: SendOutcome | null | undefined): SendOutcome | null;
+
+declare const EMPTY_PROMPT_DRAFT: PromptDraft;
+
 interface AgentComposerSendInput {
     threadId: string;
     text: string;
@@ -693,19 +765,6 @@ interface AgentThreadApi extends ThreadSnapshot {
 declare function useAgentThread(options: UseAgentThreadOptions): AgentThreadApi;
 
 /**
- * The send outcome as it stands NOW: the message's current delivery in the
- * projection, or the send response while the projection has not caught up.
- * Null once the message is delivered (it is in the thread; a line saying so is
- * noise) and for a plain `sent`. A failure has no message and stays until the
- * next send replaces it.
- *
- * `useAgentThread().outcome` is this, kept for you. Call it yourself only if
- * you hold the outcome in your own state: pass the send response's
- * `messageId`, or there is nothing to follow and the response is all it shows.
- */
-declare function sendOutcomeOf(state: ThreadState, sent: SendOutcome | null | undefined): SendOutcome | null;
-
-/**
  * The one actionable HITL item in a projected thread (fancy-chat-js
  * `pickActionable`), ordered by first appearance, which is seq order.
  */
@@ -713,6 +772,7 @@ declare function actionableIn(state: ThreadState, kinds?: readonly string[]): st
 
 /** The human's messages waiting behind a running turn, oldest first. */
 declare function queuedMessages(state: ThreadState): MessageEntry[];
+
 interface QueueBarProps {
     /** Usually `queuedMessages(state)`. */
     messages: readonly MessageEntry[];

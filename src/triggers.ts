@@ -1,4 +1,4 @@
-import type { PromptTrigger, PromptTriggerItem } from "@particle-academy/react-fancy";
+import type { ComposerTrigger, ComposerTriggerItem } from "./composerTypes";
 
 /** What a chosen item becomes in the message text: `[kind:target|label]`. */
 export interface PillRef {
@@ -7,7 +7,7 @@ export interface PillRef {
   label: string;
 }
 
-export interface TriggerDefinition<T = PromptTriggerItem> {
+export interface TriggerDefinition<T = ComposerTriggerItem> {
   /** One character, e.g. `@ # / $ &` or a backtick. */
   char: string;
   label?: string;
@@ -16,9 +16,9 @@ export interface TriggerDefinition<T = PromptTriggerItem> {
   /** The app's source. Async is fine; a stale answer is dropped by PromptInput. */
   search: (query: string) => T[] | Promise<T[]>;
   /** Map one of the source's items to a picker row. Default: the item is already a row. */
-  toItem?: (item: T) => PromptTriggerItem;
+  toItem?: (item: T) => ComposerTriggerItem;
   /** The pill target for an item. Default: the row id. */
-  toTarget?: (item: PromptTriggerItem) => string;
+  toTarget?: (item: ComposerTriggerItem) => string;
   wordStart?: boolean;
 }
 
@@ -48,7 +48,7 @@ export function serializePill(ref: PillRef): string {
 export interface TriggerRegistry {
   register<T>(definition: TriggerDefinition<T>): TriggerRegistry;
   /** The PromptInput `triggers` for these definitions. */
-  triggers(): PromptTrigger[];
+  triggers(): ComposerTrigger[];
   chars(): string[];
 }
 
@@ -75,9 +75,9 @@ export function createTriggerRegistry(definitions: TriggerDefinition<never>[] = 
         ...(d.wordStart !== undefined ? { wordStart: d.wordStart } : {}),
         search: async (query: string) => {
           const found = await d.search(query);
-          return (Array.isArray(found) ? found : []).map((item) => (d.toItem ? d.toItem(item) : (item as unknown as PromptTriggerItem)));
+          return (Array.isArray(found) ? found : []).map((item) => (d.toItem ? d.toItem(item) : (item as unknown as ComposerTriggerItem)));
         },
-        serialize: (item: PromptTriggerItem) => serializePill({ kind: d.kind, target: d.toTarget ? d.toTarget(item) : item.id, label: item.label }),
+        serialize: (item: ComposerTriggerItem) => serializePill({ kind: d.kind, target: d.toTarget ? d.toTarget(item) : item.id, label: item.label }),
       })),
     chars: () => [...byChar.keys()],
   };

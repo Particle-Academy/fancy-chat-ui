@@ -3,22 +3,14 @@ import { PromptInput } from "@particle-academy/react-fancy";
 import type { PromptAttachment, PromptCmd, PromptDraft, PromptMention, PromptTrigger } from "@particle-academy/react-fancy";
 import { matchTypedApproval, type ApprovalRecord, type TypedApprovalConfig } from "@particle-academy/fancy-chat-js";
 
+import type { SendOutcome } from "./sendOutcome";
 import type { TriggerRegistry } from "./triggers";
 
 import { mergeLabels, type ChatLabels } from "./labels";
 
 export const EMPTY_PROMPT_DRAFT: PromptDraft = { v: 1, text: "", pills: [], attachments: [] };
 
-export interface SendOutcome {
-  /** A fancy-chat-js delivery state: sent, queued, steered, delivered, failed, dropped, unsent. */
-  delivery: string;
-  reason?: string;
-  /**
-   * The sent message's id (the send response's `messageId`), so the outcome can
-   * follow that message's delivery in the projection: see `sendOutcomeOf`.
-   */
-  messageId?: string;
-}
+export type { SendOutcome } from "./sendOutcome";
 
 export interface AgentComposerSendInput {
   threadId: string;

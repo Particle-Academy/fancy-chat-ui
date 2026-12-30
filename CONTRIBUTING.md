@@ -19,6 +19,9 @@ reads prism-graph's TYPES (`import type` only: a runtime import would pull its
 
 | file | what lives there |
 |---|---|
+| `src/core.ts` | The `./core` entry: the chat logic with no HTML, for native apps. Exports only; see invariant 15. |
+| `src/hitl.ts`, `src/suggestions.ts`, `src/queue.ts` | Types and pure functions `./core` and a component both need. The component file re-exports them. |
+| `src/composerTypes.ts` | The react-fancy composer types, repeated so `./core` need not import them. |
 | `src/transport.ts` | HTTP transport: SSE, long-poll fallback, the POST routes. Sends no actor, ever. `wait` is milliseconds (what fancy-chat-php reads). |
 | `src/store.ts` | Seq log + the fancy-chat-js reducer; gap repair; the optional nudge; drops a cancelled turn's tail by turnId. |
 | `src/useAgentThread.ts` | The hook over the store, with `actionableId` and the actions. `send`, `sendSuggestion` and `retry` record the newest response for `outcome`. |
@@ -27,7 +30,7 @@ reads prism-graph's TYPES (`import type` only: a runtime import would pull its
 | `src/AgentComposer.tsx` | PromptInput with per-thread drafts (`draftKey`), Stop, outcome line. |
 | `src/PartView.tsx`, `src/activity.tsx`, `src/ApprovalCard.tsx`, `src/QuestionForm.tsx` | Parts, activity rows, HITL. |
 | `src/QueueBar.tsx`, `src/UndoCountdown.tsx` | The queue behind a running turn; the undo window (a display: the server decides lateness). |
-| `src/triggers.ts` | The trigger registry over PromptInput `triggers`, and the pill serialiser. |
+| `src/triggers.ts` | The trigger registry for PromptInput `triggers`, and the pill serialiser. No react-fancy import. |
 | `src/profile.ts` | Surface profiles: validated at definition; parts and HITL kinds per surface. |
 | `tests/e2e/` | `npm run test:e2e` against fancy-chat-php's `tests/e2e/serve.php`. Fails, never skips, without it. |
 | `src/actionable.ts` | The one place a projected state becomes "which item is actionable". |
@@ -71,7 +74,7 @@ reads prism-graph's TYPES (`import type` only: a runtime import would pull its
     grammar's delimiters and control characters.
 
 13. **A quick reply is only ever a message, and hides behind every decision.**
-    `src/QuickReplies.tsx`: a chip calls `onSuggest({ id, text })` only;
+    `src/QuickReplies.tsx` and `src/suggestions.ts`: a chip calls `onSuggest({ id, text })` only;
     `suggestionMessage` is one plain-text part and `sendSuggestion` uses `send`, never
     `decide` or `answer`. `quickRepliesHidden` hides them while any turn is unsettled,
     an approval is pending or deciding, a question is open, the newest message is the
@@ -85,6 +88,25 @@ reads prism-graph's TYPES (`import type` only: a runtime import would pull its
     poll landing on the bound. A settle in the first answer (history) is dated by its
     own `at`, so loading an old thread opens no window.
     `tests/interval-late-quick-replies.test.tsx`.
+
+15. **`./core` stays free of HTML.** `src/core.ts`, and every file it imports, imports only
+    `react` and `@particle-academy/fancy-chat-js`: no react-dom, no react-fancy, no
+    `.tsx` file, no Node module, and not a type from any of them either.
+    - A type or pure function that a component and the core both need goes in a plain
+      `.ts` file, and the component file re-exports it.
+    - A browser global is read off `globalThis` and its absence handled, as
+      `transport.ts` does for `EventSource` and `document`. A response is read
+      through `ok`, `status` and `text()` only.
+    - `src/composerTypes.ts` repeats five react-fancy types. When
+      `tests/core/composer-types.ts` stops the type check, copy the change over.
+
+    `tests/core/graph.test.ts` walks the built files, and
+    `tests/core/no-browser-globals.test.ts` runs them with those globals removed.
+16. **The root entry and `./core` are one copy of the code,** in the ESM and in the
+    CommonJS build. `splitting: true` in `tsup.config.ts` does that for CommonJS, where it
+    is off by default. `tests/core/shared-code.test.tsx` compares the functions.
+17. **A new peer that `./core` does not need is an optional peer.** A required one is
+    installed into every native app, and can stop its install over a React version.
 
 ## Dev dependencies
 

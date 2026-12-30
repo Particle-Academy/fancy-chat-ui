@@ -1,5 +1,6 @@
 'use strict';
 
+var chunkKSG5Q5BB_cjs = require('./chunk-KSG5Q5BB.cjs');
 var react = require('react');
 var reactFancy = require('@particle-academy/react-fancy');
 var jsxRuntime = require('react/jsx-runtime');
@@ -78,71 +79,6 @@ function deriveIngestDisplay(job, worker, now, options = {}) {
   if (fresh) return { display: job.state, alarm: false };
   return { display: "unknown", alarm: true };
 }
-
-// src/knowledge/format.ts
-var MEDIUM_SHORT = new Intl.DateTimeFormat(void 0, { dateStyle: "medium", timeStyle: "short" });
-var ISO_8601 = /^\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?)?$/;
-function defaultFormatDate(iso) {
-  const t = ISO_8601.test(iso) ? Date.parse(iso) : Number.NaN;
-  return Number.isNaN(t) ? iso : MEDIUM_SHORT.format(new Date(t));
-}
-
-// src/knowledge/graph.ts
-var DEFAULT_FACT_GRAPH_CATEGORIES = { subject: "Subject", fact: "Fact", evidence: "Evidence" };
-function defaultGraphEvidenceLabel(c) {
-  return c.sourceTitle ?? c.text.slice(0, 60);
-}
-function factGraphOption(facts, categories = DEFAULT_FACT_GRAPH_CATEGORIES, chunks = [], options = {}) {
-  const { evidenceLabel = defaultGraphEvidenceLabel, formatDate = defaultFormatDate } = options;
-  const nodes = [];
-  const links = [];
-  const seen = /* @__PURE__ */ new Set();
-  const add = (n) => {
-    if (seen.has(n.id)) return;
-    seen.add(n.id);
-    nodes.push(n);
-  };
-  const loaded = new Map(chunks.map((c) => [c.chunkId, c]));
-  for (const f of facts) {
-    const subject = `subject:${f.subject}`;
-    const node = `fact:${f.id}`;
-    add({ id: subject, name: f.subject, category: 0, symbolSize: 28 });
-    add({
-      id: node,
-      name: `${f.predicate}: ${f.object}`,
-      category: 1,
-      factId: f.id,
-      status: f.status,
-      validFrom: formatDate(f.validFrom),
-      ...f.validTo ? { validTo: formatDate(f.validTo) } : {},
-      symbolSize: 18
-    });
-    links.push({ source: subject, target: node });
-    for (const c of f.evidence) {
-      const ev = `evidence:${c}`;
-      const chunk = loaded.get(c);
-      add({ id: ev, name: chunk !== void 0 ? evidenceLabel(chunk) : c, category: 2, symbolSize: 10 });
-      links.push({ source: node, target: ev });
-    }
-  }
-  return {
-    tooltip: {},
-    legend: { data: [categories.subject, categories.fact, categories.evidence] },
-    series: [
-      {
-        type: "graph",
-        layout: "force",
-        roam: true,
-        draggable: true,
-        label: { show: true, position: "right" },
-        force: { repulsion: 120, edgeLength: 60 },
-        categories: [{ name: categories.subject }, { name: categories.fact }, { name: categories.evidence }],
-        data: nodes,
-        links
-      }
-    ]
-  };
-}
 var DEFAULT_FACTS_LABELS = {
   title: "Facts",
   subject: "Subject",
@@ -161,7 +97,7 @@ var DEFAULT_FACTS_LABELS = {
   superseded: "Superseded",
   graph: "Map",
   loadMore: "Load more",
-  categories: DEFAULT_FACT_GRAPH_CATEGORIES,
+  categories: chunkKSG5Q5BB_cjs.DEFAULT_FACT_GRAPH_CATEGORIES,
   decisionFailed: "The decision could not be saved.",
   versionRefused: (v) => `Unsupported knowledge contract version ${v === null ? "(none)" : `"${v}"`}; this explorer reads "${G282_VERSION}". Nothing from it is shown.`,
   shapeRefused: "The knowledge service returned a shape this explorer does not recognise. Nothing from it is shown.",
@@ -182,7 +118,7 @@ function ErrorLine({ text, area }) {
   return /* @__PURE__ */ jsxRuntime.jsx("div", { "data-fancy-chat-knowledge-error": area, children: /* @__PURE__ */ jsxRuntime.jsx(reactFancy.Callout, { color: "danger", children: text }) });
 }
 function FactsExplorer(props) {
-  const { adapter, includeUnaccepted = true, onAccept, onReject, graph: Graph, className, pageSize = 50, formatDate = defaultFormatDate, evidenceLabel = defaultEvidenceLabel } = props;
+  const { adapter, includeUnaccepted = true, onAccept, onReject, graph: Graph, className, pageSize = 50, formatDate = chunkKSG5Q5BB_cjs.defaultFormatDate, evidenceLabel = defaultEvidenceLabel } = props;
   const labels = { ...DEFAULT_FACTS_LABELS, ...props.labels };
   const [ownSubject, setOwnSubject] = react.useState(props.subject ?? "");
   const subject = props.subject !== void 0 && props.onSubjectChange ? props.subject : ownSubject;
@@ -611,18 +547,30 @@ function KnowledgeExplorer(props) {
   ] });
 }
 
+Object.defineProperty(exports, "DEFAULT_FACT_GRAPH_CATEGORIES", {
+  enumerable: true,
+  get: function () { return chunkKSG5Q5BB_cjs.DEFAULT_FACT_GRAPH_CATEGORIES; }
+});
+Object.defineProperty(exports, "defaultFormatDate", {
+  enumerable: true,
+  get: function () { return chunkKSG5Q5BB_cjs.defaultFormatDate; }
+});
+Object.defineProperty(exports, "defaultGraphEvidenceLabel", {
+  enumerable: true,
+  get: function () { return chunkKSG5Q5BB_cjs.defaultGraphEvidenceLabel; }
+});
+Object.defineProperty(exports, "factGraphOption", {
+  enumerable: true,
+  get: function () { return chunkKSG5Q5BB_cjs.factGraphOption; }
+});
 exports.DEFAULT_FACTS_LABELS = DEFAULT_FACTS_LABELS;
-exports.DEFAULT_FACT_GRAPH_CATEGORIES = DEFAULT_FACT_GRAPH_CATEGORIES;
 exports.DEFAULT_KNOWLEDGE_LABELS = DEFAULT_KNOWLEDGE_LABELS;
 exports.FactsExplorer = FactsExplorer;
 exports.G282_2_VERSION = G282_2_VERSION;
 exports.G282_VERSION = G282_VERSION;
 exports.KnowledgeExplorer = KnowledgeExplorer;
 exports.defaultEvidenceLabel = defaultEvidenceLabel;
-exports.defaultFormatDate = defaultFormatDate;
-exports.defaultGraphEvidenceLabel = defaultGraphEvidenceLabel;
 exports.deriveIngestDisplay = deriveIngestDisplay;
-exports.factGraphOption = factGraphOption;
 exports.readChunkListing = readChunkListing;
 exports.readFactListing = readFactListing;
 exports.readFactListingV2 = readFactListingV2;

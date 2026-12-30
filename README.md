@@ -49,9 +49,20 @@ which has **no** decide, answer or send tool.
 
 ## Install
 
+For a web app:
+
 ```bash
-npm i @particle-academy/fancy-chat-js @particle-academy/fancy-chat-ui
+npm i @particle-academy/fancy-chat-ui @particle-academy/fancy-chat-js @particle-academy/react-fancy react react-dom
 ```
+
+For a React Native app, which uses only [`./core`](#particle-academyfancy-chat-uicore):
+
+```bash
+npm i @particle-academy/fancy-chat-ui @particle-academy/fancy-chat-js
+```
+
+`react-fancy` and `react-dom` are optional peers, so npm does not add them by itself:
+name them, as above. Without them the root entry fails with "Cannot find package".
 
 The Laravel server is `composer require particle-academy/fancy-chat-php`, or any server that
 implements the fancy-chat-js contract.
@@ -142,6 +153,45 @@ createHttpTransport({ baseUrl: "/fancy-chat", threadId, mode: "interval", interv
 
 A parked turn (waiting on a human) does not count as running: the human's action wakes
 the transport. The connection state reads `idle` or `paused` while it is not polling.
+
+## The chat logic without HTML
+
+### `@particle-academy/fancy-chat-ui/core`
+
+The store, the transport, the hook and the pure helpers, with no HTML component, for a
+React Native app or a renderer of your own:
+
+```tsx
+import { createHttpTransport, useAgentThread } from "@particle-academy/fancy-chat-ui/core";
+
+const transport = createHttpTransport({
+  baseUrl: "https://chat.example.com/fancy-chat", // a full address: a native app has no page origin
+  threadId,
+  headers: () => ({ Authorization: `Bearer ${token}` }),
+});
+
+function Chat() {
+  const chat = useAgentThread({ transport });
+  return <FlatList data={chat.rows} keyExtractor={(row) => row.id} renderItem={renderRow} />;
+}
+```
+
+- **Exports:** `createHttpTransport`, `createThreadStore`, `useAgentThread`,
+  `sendOutcomeOf`, `actionableIn`, `queuedMessages`, `quickRepliesHidden`,
+  `suggestionsOf`, `suggestionDraft`, `suggestionMessage`, `DEFAULT_LABELS`,
+  `mergeLabels`, `createTriggerRegistry`, `serializePill`, `defineSurfaceProfile`,
+  `profileAllowsPart`, and their types.
+- **Imports:** `react` and `@particle-academy/fancy-chat-js`, nothing else.
+- **Same code as the root entry**, for `import` and for `require`: a store made through one
+  works with the hook and the views of the other. Within one app, use `import` or
+  `require` for this package, not both: Node and most bundlers load each as its own copy.
+- **Live updates:** without `EventSource` the transport long-polls. It reads only
+  `ok`, `status` and `text()` of a response, so `fetch` needs no streaming body.
+- **In the background:** there is no page to become hidden, so `pauseWhenHidden` does
+  nothing. Call `chat.store.stop()` when the app leaves the foreground and
+  `chat.store.start()` when it returns; it resumes after the last event it has.
+- **Tested** in Node with the browser globals removed. Not yet run on a phone or in an
+  emulator.
 
 ## Optional entries
 

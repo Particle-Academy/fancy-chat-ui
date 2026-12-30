@@ -2,13 +2,10 @@ import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore
 import type { AnswerDraft, ChatEvent, ThreadState } from "@particle-academy/fancy-chat-js";
 
 import { actionableIn } from "./actionable";
-import { suggestionMessage, suggestionsOf, type QuickReply } from "./QuickReplies";
-
-import type { SendOutcome } from "./AgentComposer";
-import type { ApprovalDecisionInput } from "./ApprovalCard";
-import { sendOutcomeOf } from "./sendOutcome";
-import type { QuestionAnswerInput } from "./QuestionForm";
+import type { ApprovalDecisionInput, QuestionAnswerInput } from "./hitl";
+import { sendOutcomeOf, type SendOutcome } from "./sendOutcome";
 import { createThreadStore, type ThreadSnapshot, type ThreadStore } from "./store";
+import { suggestionMessage, suggestionsOf, type QuickReply } from "./suggestions";
 import type { BackendCapabilities, ChatTransport, SendInput, SendResult } from "./transport";
 
 export interface UseAgentThreadOptions {

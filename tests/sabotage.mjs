@@ -172,18 +172,18 @@ const MUTATIONS = [
   ["sourceTitle of any type", "src/knowledge/shapes.ts", "(v.sourceTitle === undefined || str(v.sourceTitle)) &&", ""],
   ["prism-graph imported at runtime", "src/knowledge/shapes.ts", "import type { Fact, FactStatus as PrismFactStatus, ListedChunk, ListedSource, ListingPage } from \"@particle-academy/prism-graph\";", "import type { Fact, FactStatus as PrismFactStatus, ListedChunk, ListedSource, ListingPage } from \"@particle-academy/prism-graph\";\nimport { isTrust as _isTrust } from \"@particle-academy/prism-graph\";\nexport const __trust = _isTrust;"],
   // Quick replies (CC-fancy-0065)
-  ["chips while a turn runs", "src/QuickReplies.tsx", 'if (state.turns.some((t) => t.state !== "settled")) return true;', ";"],
-  ["chips over a pending approval", "src/QuickReplies.tsx", 'if (state.approvals.some((a) => a.state === "pending" || a.state === "deciding")) return true;', ";"],
-  ["chips over an open question", "src/QuickReplies.tsx", 'if (state.questions.some((q) => (q.state ?? "open") === "open")) return true;', ";"],
-  ["host cannot hide chips", "src/QuickReplies.tsx", "if (options.hidden) return true;", ";"],
-  ["chips after the human wrote", "src/QuickReplies.tsx", 'return !last || last.author?.kind === "human";', "return false;"],
+  ["chips while a turn runs", "src/suggestions.ts", 'if (state.turns.some((t) => t.state !== "settled")) return true;', ";"],
+  ["chips over a pending approval", "src/suggestions.ts", 'if (state.approvals.some((a) => a.state === "pending" || a.state === "deciding")) return true;', ";"],
+  ["chips over an open question", "src/suggestions.ts", 'if (state.questions.some((q) => (q.state ?? "open") === "open")) return true;', ";"],
+  ["host cannot hide chips", "src/suggestions.ts", "if (options.hidden) return true;", ";"],
+  ["chips after the human wrote", "src/suggestions.ts", 'return !last || last.author?.kind === "human";', "return false;"],
   ["chips without onSuggest", "src/AgentThread.tsx", "{onSuggest && suggestions && suggestions.length > 0 &&", "{suggestions && suggestions.length > 0 &&"],
   ["chip group label hardcoded", "src/QuickReplies.tsx", "aria-label={labels.quickReplies}", 'aria-label="Suggested replies"'],
   ["a pick carries more than the suggestion", "src/QuickReplies.tsx", "onClick={() => onSuggest({ id: s.id, text: s.text })}", "onClick={() => onSuggest({ ...s, decision: \"approve\" } as QuickReply)}"],
   ["arrow keys ignored", "src/QuickReplies.tsx", "chips[next]?.focus();", ";"],
-  ["a stale turn's suggestions read", "src/QuickReplies.tsx", "newest.turnId !== turnId || ", ""],
-  ["malformed suggestion items kept", "src/QuickReplies.tsx", 'typeof item.id === "string" && item.id !== "" && ', ""],
-  ["a sent suggestion carries a tool part", "src/QuickReplies.tsx", 'return { parts: [{ id: "p1", kind: "text", format: "plain", text: suggestion.text }] };', 'return { parts: [{ id: "p1", kind: "text", format: "plain", text: suggestion.text }, { id: "p2", kind: "tool-call", name: suggestion.text }] };'],
+  ["a stale turn's suggestions read", "src/suggestions.ts", "newest.turnId !== turnId || ", ""],
+  ["malformed suggestion items kept", "src/suggestions.ts", 'typeof item.id === "string" && item.id !== "" && ', ""],
+  ["a sent suggestion carries a tool part", "src/suggestions.ts", 'return { parts: [{ id: "p1", kind: "text", format: "plain", text: suggestion.text }] };', 'return { parts: [{ id: "p1", kind: "text", format: "plain", text: suggestion.text }, { id: "p2", kind: "tool-call", name: suggestion.text }] };'],
   ["sendSuggestion decides", "src/useAgentThread.ts", "transport.send(suggestionMessage(suggestion))", "transport.decide(suggestion.id, { optionId: suggestion.id })"],
   // The send outcome follows the projection (Tynn #259)
   ["outcome stuck on the send response", "src/sendOutcome.ts", "const delivery = projected !== null && !BEHIND_THE_RESPONSE.has(projected) ? projected : sent.delivery;", "const delivery = sent.delivery;"],
@@ -202,6 +202,16 @@ const MUTATIONS = [
   ["capabilities reset in an effect (loops an inline transport)", "src/useAgentThread.ts", "  useEffect(() => {\n    if (!transport.capabilities) return;", "  useEffect(() => {\n    setLoadedCapabilities(null);\n    if (!transport.capabilities) return;"],
   ["stale capabilities on a new transport", "src/useAgentThread.ts", "loadedCapabilities && loadedCapabilities.transport === transport ?", "loadedCapabilities ?"],
   ["outcome not re-derived on new events", "src/useAgentThread.ts", "[sent, transport, snapshot.version], // eslint-disable-line", "[sent, transport], // eslint-disable-line"],
+  // ./core
+  ["a component in ./core", "src/core.ts", 'export { queuedMessages } from "./queue";', 'export { queuedMessages } from "./queue";\nexport { QueueBar } from "./QueueBar";'],
+  ["a react-fancy type in ./core", "src/suggestions.ts", 'import type { ComposerDraft } from "./composerTypes";', 'import type { PromptDraft as ComposerDraft } from "@particle-academy/react-fancy";'],
+  ["CommonJS entries carry their own copies", "tsup.config.ts", "splitting: true,", "splitting: false,"],
+  ["the transport needs a document", "src/transport.ts", "(globalThis as { document?: Document }).document;", "document;"],
+  ["the transport needs EventSource", "src/transport.ts", "(globalThis as { EventSource?: typeof EventSource }).EventSource;", "EventSource;"],
+  ["the transport reads a streaming body", "src/transport.ts", "const text = await res.text();", "const text = res.body ? await res.text() : \"\";"],
+  ["stop leaves the held poll open", "src/transport.ts", "        abort.abort();\n", ""],
+  ["react-dom forced on a native app", "package.json", '    "react-dom": {\n      "optional": true\n    }', '    "react-dom": {\n      "optional": false\n    }'],
+  ["the root entry loses an export", "src/index.ts", 'export { sendOutcomeOf } from "./sendOutcome";\n', ""],
 ];
 
 function runSuite() {

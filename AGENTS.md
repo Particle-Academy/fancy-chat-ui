@@ -7,12 +7,16 @@ is, is in [README.md](./README.md). Notes for working ON this repo's code are in
 ## Install
 
 ```bash
-npm i @particle-academy/fancy-chat-js @particle-academy/fancy-chat-ui
+# a web app
+npm i @particle-academy/fancy-chat-ui @particle-academy/fancy-chat-js @particle-academy/react-fancy react react-dom
+# a React Native app: ./core only
+npm i @particle-academy/fancy-chat-ui @particle-academy/fancy-chat-js
 npx fancy-chat-check-install
 ```
 
-- **Peers:** `@particle-academy/fancy-chat-js >=0.3.1 <2.0`,
-  `@particle-academy/react-fancy >=6.39.0 <7.0.0`, `react ^19`, `react-dom ^19`.
+- **Peers:** `@particle-academy/fancy-chat-js >=0.3.1 <2.0` and `react ^19`.
+  For every entry except `./core` also `@particle-academy/react-fancy >=6.39.0 <7.0.0`
+  and `react-dom ^19`.
   Optional: `@particle-academy/fancy-echarts` (for `./charts`) and
   `@particle-academy/prism-graph` (types for `./knowledge`).
 - **Node:** `>=22`.
@@ -86,6 +90,21 @@ key; MCP id `fancy-ui`). This package is listed there: find it with
 - Building blocks: `PartView`, `ThinkingBlock`, `ToolRow`, `PlanRow`,
   `ActivityTimeline`, `ModelError`, `ApprovalCard`, `QuestionForm`, `QueueBar`,
   `UndoCountdown`, `createTriggerRegistry`, `serializePill`, `defineSurfaceProfile`.
+- **React Native, or your own renderer:** import from
+  `@particle-academy/fancy-chat-ui/core`. It has `createHttpTransport`,
+  `createThreadStore`, `useAgentThread`, `sendOutcomeOf`, `actionableIn`,
+  `queuedMessages`, `quickRepliesHidden`, `suggestionsOf`, `suggestionDraft`,
+  `suggestionMessage`, `DEFAULT_LABELS`, `mergeLabels`, `createTriggerRegistry`,
+  `serializePill`, `defineSurfaceProfile`, `profileAllowsPart` and their types, and no
+  component. It is the same code the root entry exports. In a native app:
+  - pass a full `baseUrl` (`https://...`) and your token through `headers`;
+  - it long-polls, because there is no `EventSource`;
+  - call `chat.store.stop()` when the app goes to the background and
+    `chat.store.start()` when it returns (`pauseWhenHidden` needs a page);
+  - you draw the approval card yourself, so guard a double tap and respect
+    `chat.actionableId`: the in-flight lock lives in the web `ApprovalCard`.
+
+  It is tested in Node without browser globals, not yet on a phone or in an emulator.
 - Optional entries: `@particle-academy/fancy-chat-ui/charts` (`chartPartRenderer`,
   `FactGraph`) and `@particle-academy/fancy-chat-ui/knowledge` (`KnowledgeExplorer`,
   `FactsExplorer`). The root entry never imports them.

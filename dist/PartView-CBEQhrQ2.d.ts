@@ -1,7 +1,3 @@
-import { ReactNode } from 'react';
-import { ContentRendererProps } from '@particle-academy/react-fancy';
-import { Part, PartRegistry } from '@particle-academy/fancy-chat-js';
-
 /** Every visible string, for translation. English defaults. */
 interface ChatLabels {
     thread: string;
@@ -75,6 +71,7 @@ interface ChatLabels {
 declare const DEFAULT_LABELS: ChatLabels;
 declare function mergeLabels(labels?: Partial<ChatLabels>): ChatLabels;
 
+<<<<<<<< HEAD:dist/PartView-CBEQhrQ2.d.ts
 /** Renders one part kind. Hosts register these for `x-*` kinds and for `chart`. */
 type PartRenderer = (part: Part, ctx: PartRenderContext) => ReactNode;
 interface PartRenderContext {
@@ -113,3 +110,6 @@ interface PartViewProps {
 declare function PartView(props: PartViewProps): ReactNode;
 
 export { type ChatLabels as C, DEFAULT_LABELS as D, type PartRenderer as P, type RefResolver as R, type PartViewProps as a, type PartRenderContext as b, PartView as c, mergeLabels as m };
+========
+export { type ChatLabels as C, DEFAULT_LABELS as D, mergeLabels as m };
+>>>>>>>> caeafbe (feat: ./core, the chat logic with no HTML component):dist/labels-DyIPcgDU.d.ts

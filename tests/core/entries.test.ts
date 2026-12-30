@@ -26,3 +26,72 @@ describe("the entries 0.6.1 had", () => {
     }, 60_000);
   }
 });
+
+const CORE: EntryExports = {
+  values: [
+    "DEFAULT_LABELS",
+    "actionableIn",
+    "createHttpTransport",
+    "createThreadStore",
+    "createTriggerRegistry",
+    "defineSurfaceProfile",
+    "mergeLabels",
+    "profileAllowsPart",
+    "queuedMessages",
+    "quickRepliesHidden",
+    "sendOutcomeOf",
+    "serializePill",
+    "suggestionDraft",
+    "suggestionMessage",
+    "suggestionsOf",
+    "useAgentThread",
+  ],
+  types: [
+    "AgentThreadApi",
+    "ApprovalDecisionInput",
+    "BackendCapabilities",
+    "CancelOutcome",
+    "ChatLabels",
+    "ChatTransport",
+    "ComposerDraft",
+    "ComposerDraftFile",
+    "ComposerDraftPill",
+    "ComposerTrigger",
+    "ComposerTriggerItem",
+    "ConnectionState",
+    "HttpTransportOptions",
+    "IntervalOptions",
+    "PillRef",
+    "QuestionAnswerInput",
+    "QuickReply",
+    "SendInput",
+    "SendOutcome",
+    "SendResult",
+    "SubscribeHandlers",
+    "SurfaceLayout",
+    "SurfaceProfile",
+    "ThreadSnapshot",
+    "ThreadStore",
+    "ThreadStoreOptions",
+    "TransportMode",
+    "TriggerDefinition",
+    "TriggerRegistry",
+    "UseAgentThreadOptions",
+  ],
+};
+
+describe("./core", () => {
+  it("exports the chat logic and every type it needs", async () => {
+    expect(await runtimeNames("core")).toEqual({ esm: CORE.values, cjs: CORE.values });
+    expect(exportsOf(file("../../dist/core.d.ts"))).toEqual(CORE);
+    expect(exportsOf(file("../../dist/core.d.cts"))).toEqual(CORE);
+  }, 60_000);
+
+  it("is in the package manifest, for import and require", () => {
+    const pkg = JSON.parse(readFileSync(file("../../package.json"), "utf8")) as { exports: Record<string, unknown> };
+    expect(pkg.exports["./core"]).toEqual({
+      import: { types: "./dist/core.d.ts", default: "./dist/core.js" },
+      require: { types: "./dist/core.d.cts", default: "./dist/core.cjs" },
+    });
+  });
+});

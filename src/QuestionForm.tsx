@@ -2,11 +2,10 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Badge, Button, Card, CheckboxGroup, RadioGroup, Text, Textarea } from "@particle-academy/react-fancy";
 import { canSubmitAnswer, type AnswerDraft, type QuestionRecord } from "@particle-academy/fancy-chat-js";
 
+import type { QuestionAnswerInput } from "./hitl";
 import { mergeLabels, type ChatLabels } from "./labels";
 
-export interface QuestionAnswerInput extends AnswerDraft {
-  questionId: string;
-}
+export type { QuestionAnswerInput } from "./hitl";
 
 export interface QuestionFormProps {
   question: QuestionRecord;

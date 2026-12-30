@@ -3,17 +3,11 @@ import { Badge, Button, Card, Text, Textarea } from "@particle-academy/react-fan
 import type { ButtonColor } from "@particle-academy/react-fancy";
 import { optionTone, type ApprovalOption, type ApprovalRecord, type Decision, type OptionTone } from "@particle-academy/fancy-chat-js";
 
+import type { ApprovalDecisionInput } from "./hitl";
 import { mergeLabels, type ChatLabels } from "./labels";
 import { PartView, type PartViewProps } from "./PartView";
 
-export interface ApprovalDecisionInput {
-  approvalId: string;
-  optionId: string;
-  decision: Decision;
-  note?: string;
-  /** For an `edit` option: the human's edited proposal, passed to the server as is. */
-  edited?: unknown;
-}
+export type { ApprovalDecisionInput } from "./hitl";
 
 export interface ApprovalCardProps {
   record: ApprovalRecord;

@@ -890,33 +890,8 @@ function UndoCountdown({ entry, onRevert, now: fixedNow, tickMs = 250, totalMs, 
     entry.state === "open" && onRevert ? /* @__PURE__ */ jsx(Button, { size: "xs", "data-fancy-chat-undo-revert": "", disabled: !canRevert || busy, onClick: revert, children: labels.undoRevert }) : null
   ] });
 }
-function QuickReplies(props) {
-  const { suggestions, onSuggest, className } = props;
-  const labels = mergeLabels(props.labels);
-  const group = useRef(null);
-  if (suggestions.length === 0) return null;
-  const onKeyDown = (e) => {
-    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-    const chips = Array.from(group.current?.querySelectorAll("[data-fancy-chat-suggestion]") ?? []);
-    const at = chips.indexOf(document.activeElement);
-    if (at < 0 || chips.length === 0) return;
-    e.preventDefault();
-    const next = (at + (e.key === "ArrowRight" ? 1 : -1) + chips.length) % chips.length;
-    chips[next]?.focus();
-  };
-  return /* @__PURE__ */ jsx(
-    "div",
-    {
-      ref: group,
-      role: "group",
-      "aria-label": labels.quickReplies,
-      "data-fancy-chat-suggestions": "",
-      onKeyDown,
-      className: ["flex flex-wrap gap-1.5", className].filter(Boolean).join(" "),
-      children: suggestions.map((s) => /* @__PURE__ */ jsx(Button, { type: "button", size: "sm", "data-fancy-chat-suggestion": s.id, onClick: () => onSuggest({ id: s.id, text: s.text }), children: s.text }, s.id))
-    }
-  );
-}
+
+// src/suggestions.ts
 function quickRepliesHidden(state, options = {}) {
   if (options.hidden) return true;
   if (state.turns.some((t) => t.state !== "settled")) return true;
@@ -945,6 +920,33 @@ function suggestionDraft(suggestion) {
 }
 function suggestionMessage(suggestion) {
   return { parts: [{ id: "p1", kind: "text", format: "plain", text: suggestion.text }] };
+}
+function QuickReplies(props) {
+  const { suggestions, onSuggest, className } = props;
+  const labels = mergeLabels(props.labels);
+  const group = useRef(null);
+  if (suggestions.length === 0) return null;
+  const onKeyDown = (e) => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    const chips = Array.from(group.current?.querySelectorAll("[data-fancy-chat-suggestion]") ?? []);
+    const at = chips.indexOf(document.activeElement);
+    if (at < 0 || chips.length === 0) return;
+    e.preventDefault();
+    const next = (at + (e.key === "ArrowRight" ? 1 : -1) + chips.length) % chips.length;
+    chips[next]?.focus();
+  };
+  return /* @__PURE__ */ jsx(
+    "div",
+    {
+      ref: group,
+      role: "group",
+      "aria-label": labels.quickReplies,
+      "data-fancy-chat-suggestions": "",
+      onKeyDown,
+      className: ["flex flex-wrap gap-1.5", className].filter(Boolean).join(" "),
+      children: suggestions.map((s) => /* @__PURE__ */ jsx(Button, { type: "button", size: "sm", "data-fancy-chat-suggestion": s.id, onClick: () => onSuggest({ id: s.id, text: s.text }), children: s.text }, s.id))
+    }
+  );
 }
 var EARLIER_ID = "__fancy_chat_earlier__";
 function AgentThread(props) {
@@ -1374,6 +1376,8 @@ function useAgentThread(options) {
   const answer = useCallback((input) => transport.answer(input.questionId, { values: input.values, notes: input.notes }), [transport]);
   return { ...snapshot, store, actionableId, activeTurn, send, cancel, unsend, revertUndo, decide, answer, capabilities, retry, suggestions, sendSuggestion, outcome };
 }
+
+// src/queue.ts
 function queuedMessages(state) {
   return state.messages.filter((m) => m.delivery === "queued" && !m.retracted);
 }

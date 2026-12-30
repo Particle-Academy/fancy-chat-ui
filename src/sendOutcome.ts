@@ -1,6 +1,15 @@
 import type { ThreadState } from "@particle-academy/fancy-chat-js";
 
-import type { SendOutcome } from "./AgentComposer";
+export interface SendOutcome {
+  /** A fancy-chat-js delivery state: sent, queued, steered, delivered, failed, dropped, unsent. */
+  delivery: string;
+  reason?: string;
+  /**
+   * The sent message's id (the send response's `messageId`), so the outcome can
+   * follow that message's delivery in the projection: see `sendOutcomeOf`.
+   */
+  messageId?: string;
+}
 
 // What the send response says before the projection has caught up: a message
 // the projection still shows as `sending` or `sent` has not been queued,

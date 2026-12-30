@@ -45,6 +45,17 @@ describe("packaging", () => {
     for (const field of ["dependencies", "devDependencies", "peerDependencies"]) expect(Object.keys(pkg[field] ?? {})).not.toContain("echarts");
   });
 
+  it("forces only react and fancy-chat-js on an install: a native app has no use for the HTML peers", () => {
+    const required = Object.keys(pkg.peerDependencies).filter((name) => !pkg.peerDependenciesMeta?.[name]?.optional);
+    expect(required.sort()).toEqual(["@particle-academy/fancy-chat-js", "react"]);
+  });
+
+  it("the README and AGENTS.md tell a web app to install the peers npm no longer adds by itself", () => {
+    for (const doc of ["README.md", "AGENTS.md"]) {
+      expect(readFileSync(`${root}/${doc}`, "utf8"), doc).toContain("npm i @particle-academy/fancy-chat-ui @particle-academy/fancy-chat-js @particle-academy/react-fancy react react-dom");
+    }
+  });
+
   it("exports the optional ./knowledge and ./charts entries", () => {
     expect(Object.keys(pkg.exports)).toEqual(expect.arrayContaining([".", "./knowledge", "./charts"]));
   });

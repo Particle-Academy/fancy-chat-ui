@@ -105,6 +105,8 @@ reads prism-graph's TYPES (`import type` only: a runtime import would pull its
 16. **The root entry and `./core` are one copy of the code,** in the ESM and in the
     CommonJS build. `splitting: true` in `tsup.config.ts` does that for CommonJS, where it
     is off by default. `tests/core/shared-code.test.tsx` compares the functions.
+17. **A new peer that `./core` does not need is an optional peer.** A required one is
+    installed into every native app, and can stop its install over a React version.
 
 ## Dev dependencies
 

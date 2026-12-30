@@ -61,6 +61,8 @@ For a React Native app, which uses only [`./core`](#particle-academyfancy-chat-u
 npm i @particle-academy/fancy-chat-ui @particle-academy/fancy-chat-js
 ```
 
+`react-fancy` and `react-dom` are optional peers, so npm does not add them by itself:
+name them, as above. Without them the root entry fails with "Cannot find package".
 
 The Laravel server is `composer require particle-academy/fancy-chat-php`, or any server that
 implements the fancy-chat-js contract.

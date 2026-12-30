@@ -20,6 +20,12 @@ version number is not a stability promise until 1.0; read the entry.
 
 ### Changed
 
+- **BREAKING for some web installs: `@particle-academy/react-fancy` and `react-dom` are
+  now optional peers**, so that a native app is not made to install them. npm no longer
+  adds them by itself. The version ranges are the same, and still checked when they are
+  installed. **To do:** if your own `package.json` does not list both, run
+  `npm install @particle-academy/react-fancy react-dom`. If it does, do nothing. Without
+  them the root entry, `./knowledge` and `./charts` fail with "Cannot find package".
 - The CommonJS build shares code between entries through chunk files, as the ESM build
   already did, so a store made through `./core` is the root entry's own. Nothing to do:
   every export, type and behaviour of `.`, `./knowledge` and `./charts` is unchanged.

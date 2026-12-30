@@ -2,8 +2,8 @@ import { ApprovalDecisionInput, QuestionAnswerInput, QuickReply, SurfaceProfile,
 export { AgentThreadApi, BackendCapabilities, CancelOutcome, ChatTransport, ConnectionState, HttpTransportOptions, IntervalOptions, PillRef, SendInput, SendResult, SubscribeHandlers, SurfaceLayout, ThreadSnapshot, ThreadStore, ThreadStoreOptions, TransportMode, TriggerDefinition, UseAgentThreadOptions, actionableIn, createHttpTransport, createThreadStore, createTriggerRegistry, defineSurfaceProfile, profileAllowsPart, queuedMessages, quickRepliesHidden, sendOutcomeOf, serializePill, suggestionDraft, suggestionMessage, suggestionsOf, useAgentThread } from './core.cjs';
 import { C as ChatLabels } from './labels-DyIPcgDU.cjs';
 export { D as DEFAULT_LABELS, m as mergeLabels } from './labels-DyIPcgDU.cjs';
-import { a as PartViewProps } from './PartView-ByT_zPiv.cjs';
-export { b as PartRenderContext, P as PartRenderer, c as PartView, R as RefResolver } from './PartView-ByT_zPiv.cjs';
+import { a as PartViewProps } from './PartView-C_UV3ppc.cjs';
+export { b as PartRenderContext, P as PartRenderer, c as PartView, R as RefResolver } from './PartView-C_UV3ppc.cjs';
 import { ReactNode } from 'react';
 import { ApprovalRecord, QuestionRecord, AnswerDraft, ThinkingEntry, ToolEntry, TurnEntry, PlanEntry, Row, ThreadState, MessageEntry, TypedApprovalConfig, UndoEntry } from '@particle-academy/fancy-chat-js';
 import { PromptDraft, PromptAttachment, PromptCmd, PromptMention, PromptTrigger } from '@particle-academy/react-fancy';
@@ -60,9 +60,10 @@ interface ThinkingBlockProps {
     expanded?: boolean;
     onExpandedChange?: (expanded: boolean) => void;
     labels?: Partial<ChatLabels>;
+    contentOptions?: PartViewProps["contentOptions"];
 }
 /** One merged, collapsible thinking block per run, with a live state. */
-declare function ThinkingBlock({ entry, expanded, onExpandedChange, labels: l }: ThinkingBlockProps): ReactNode;
+declare function ThinkingBlock({ entry, expanded, onExpandedChange, labels: l, contentOptions }: ThinkingBlockProps): ReactNode;
 interface ToolRowProps {
     entry: ToolEntry;
     expanded?: boolean;
@@ -115,13 +116,14 @@ interface ActivityTimelineProps {
     onExpandedChange?: (expanded: boolean) => void;
     /** Passed to every ToolRow: `resolveOutput`, `maxOutputChars`, `onRetry`. */
     toolRowProps?: Pick<ToolRowProps, "resolveOutput" | "maxOutputChars" | "onRetry" | "renderOutput">;
+    contentOptions?: PartViewProps["contentOptions"];
     labels?: Partial<ChatLabels>;
 }
 /**
  * A run's activity on react-fancy's Timeline: expanded while running, then
  * collapsed to a summary such as "3 tool calls · 4.2 s · 1 failed".
  */
-declare function ActivityTimeline({ id, entries, running, expanded, onExpandedChange, toolRowProps, labels: l }: ActivityTimelineProps): ReactNode;
+declare function ActivityTimeline({ id, entries, running, expanded, onExpandedChange, toolRowProps, labels: l, contentOptions }: ActivityTimelineProps): ReactNode;
 interface ModelErrorProps {
     turn: TurnEntry;
     /** Retry the failed turn. Without it, the error shows with no Retry. */

@@ -8,6 +8,11 @@ version number is not a stability promise until 1.0; read the entry.
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-30
+
+**Before you upgrade a web app:** check that your own `package.json` lists
+`@particle-academy/react-fancy` and `react-dom`. npm no longer adds them for you (see Changed).
+
 ### Added
 
 - **`@particle-academy/fancy-chat-ui/core`: the chat logic with no HTML component**, for a

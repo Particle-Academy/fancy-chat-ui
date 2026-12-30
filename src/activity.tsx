@@ -41,7 +41,7 @@ export function ThinkingBlock({ entry, expanded, onExpandedChange, labels: l, co
       </div>
       {open ? (
         <div data-fancy-chat-thinking-text="" className="border-l-2 border-[color:var(--fancy-border,var(--color-zinc-200))] pl-3 text-sm opacity-80 dark:border-[color:var(--fancy-border-dark,var(--color-zinc-700))]">
-          <ContentRenderer sanitize={CHAT_CONTENT_POLICY} {...contentOptions} value={entry.text} format="markdown" streaming={entry.live} />
+          <ContentRenderer {...contentOptions} sanitize={contentOptions?.sanitize ?? CHAT_CONTENT_POLICY} value={entry.text} format="markdown" streaming={entry.live} />
         </div>
       ) : null}
     </div>

@@ -79,7 +79,7 @@ export function PartView(props: PartViewProps): ReactNode {
           {part.format === "plain" ? (
             <Text className="whitespace-pre-wrap break-words">{asString(part.text)}</Text>
           ) : (
-            <ContentRenderer sanitize={CHAT_CONTENT_POLICY} {...contentOptions} value={asString(part.text)} format="markdown" streaming={streaming} />
+            <ContentRenderer {...contentOptions} sanitize={contentOptions?.sanitize ?? CHAT_CONTENT_POLICY} value={asString(part.text)} format="markdown" streaming={streaming} />
           )}
         </div>
       );

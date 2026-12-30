@@ -10,7 +10,7 @@ version number is not a stability promise until 1.0; read the entry.
 
 ### Security
 
-- Text parts and thinking text use react-fancy's chat prose policy by default, including streaming and activity timelines. Images become visible links; inline styles, ids and unrelated classes are omitted. **What to do:** install react-fancy 6.39.0 or newer with this upgrade. Use `contentOptions.sanitize` for a host policy; `sanitize: undefined` restores previous rendering only for fully trusted text. In AgentThread, set it through `partViewProps.contentOptions`; it also applies to thinking. Explicit attachments and custom renderer components remain host-controlled.
+- Text parts and thinking text use react-fancy's chat prose policy by default, including streaming and activity timelines. Images become visible links; inline styles, ids and unrelated classes are omitted. **What to do:** install react-fancy 6.39.0 or newer with this upgrade. Use `contentOptions.sanitize` for a host policy; undefined keeps the default and explicit `false` restores previous rendering only for fully trusted text. In AgentThread, set it through `partViewProps.contentOptions`; it also applies to thinking. Explicit attachments and custom renderer components remain host-controlled.
 
 ## [0.6.1] - 2026-12-27
 

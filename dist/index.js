@@ -510,7 +510,7 @@ function PartView(props) {
   if (custom) return /* @__PURE__ */ jsx("div", { ...handle, children: custom(part, ctx) });
   switch (allowed ? part.kind : "") {
     case "text":
-      return /* @__PURE__ */ jsx("div", { ...handle, children: part.format === "plain" ? /* @__PURE__ */ jsx(Text, { className: "whitespace-pre-wrap break-words", children: asString(part.text) }) : /* @__PURE__ */ jsx(ContentRenderer, { sanitize: CHAT_CONTENT_POLICY, ...contentOptions, value: asString(part.text), format: "markdown", streaming }) });
+      return /* @__PURE__ */ jsx("div", { ...handle, children: part.format === "plain" ? /* @__PURE__ */ jsx(Text, { className: "whitespace-pre-wrap break-words", children: asString(part.text) }) : /* @__PURE__ */ jsx(ContentRenderer, { ...contentOptions, sanitize: contentOptions?.sanitize ?? CHAT_CONTENT_POLICY, value: asString(part.text), format: "markdown", streaming }) });
     case "code":
       return /* @__PURE__ */ jsx("div", { ...handle, children: /* @__PURE__ */ jsx(CodeBlock, { code: asString(part.code), title: typeof part.filename === "string" ? part.filename : void 0, language: asString(part.language) }) });
     case "table": {
@@ -730,7 +730,7 @@ function ThinkingBlock({ entry, expanded, onExpandedChange, labels: l, contentOp
       /* @__PURE__ */ jsx(Badge, { color: entry.live ? "accent" : "zinc", variant: "soft", size: "sm", dot: entry.live, children: entry.live ? labels.thinkingLive : labels.thinking }),
       /* @__PURE__ */ jsx(Button, { size: "xs", variant: "ghost", "data-fancy-chat-thinking-toggle": "", "aria-expanded": open, onClick: () => setOpen(!open), children: open ? labels.hideThinking : labels.showThinking })
     ] }),
-    open ? /* @__PURE__ */ jsx("div", { "data-fancy-chat-thinking-text": "", className: "border-l-2 border-[color:var(--fancy-border,var(--color-zinc-200))] pl-3 text-sm opacity-80 dark:border-[color:var(--fancy-border-dark,var(--color-zinc-700))]", children: /* @__PURE__ */ jsx(ContentRenderer, { sanitize: CHAT_CONTENT_POLICY, ...contentOptions, value: entry.text, format: "markdown", streaming: entry.live }) }) : null
+    open ? /* @__PURE__ */ jsx("div", { "data-fancy-chat-thinking-text": "", className: "border-l-2 border-[color:var(--fancy-border,var(--color-zinc-200))] pl-3 text-sm opacity-80 dark:border-[color:var(--fancy-border-dark,var(--color-zinc-700))]", children: /* @__PURE__ */ jsx(ContentRenderer, { ...contentOptions, sanitize: contentOptions?.sanitize ?? CHAT_CONTENT_POLICY, value: entry.text, format: "markdown", streaming: entry.live }) }) : null
   ] });
 }
 function ToolOutput({ text, language, failure, cut, labels }) {

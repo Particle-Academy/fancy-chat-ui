@@ -110,7 +110,8 @@ key; MCP id `fancy-ui`). This package is listed there: find it with
 - Text and thinking use `CHAT_CONTENT_POLICY`: images become links with visible
   addresses, and styles, ids and unrelated classes are omitted. Override
   `contentOptions.sanitize` on PartView, ThinkingBlock or ActivityTimeline, or
-  `partViewProps.contentOptions.sanitize` on AgentThread. Use `undefined` only
+  `partViewProps.contentOptions.sanitize` on AgentThread. Undefined keeps the
+  default policy. Use explicit `false` only
   for fully trusted text. Extensions and custom renderers are host-owned code.
 
 - **An author's `label` is a display name, not proof of who it is.** The backend

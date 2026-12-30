@@ -68,7 +68,7 @@ Message text and thinking use react-fancy's `CHAT_CONTENT_POLICY`. Images are
 shown as links with their addresses; inline styles, ids and unrelated classes
 are omitted. A host can pass `partViewProps.contentOptions.sanitize` to AgentThread
 to choose a policy for both text and thinking. Standalone PartView, ThinkingBlock
-and ActivityTimeline take `contentOptions`. Set `sanitize: undefined` only when
+and ActivityTimeline take `contentOptions`. Undefined keeps the default. Set `sanitize: false` only when
 the host fully trusts the text and wants the previous rendering. Explicit
 attachments and custom renderer components remain controlled by the host.
 

@@ -1,5 +1,5 @@
 import { ReactNode } from 'react';
-import { P as PartRenderer } from './PartView-DWzAn_Qb.cjs';
+import { P as PartRenderer } from './PartView-CBEQhrQ2.cjs';
 import { F as FactGraphProps } from './graph-DKlGQEuJ.cjs';
 import '@particle-academy/react-fancy';
 import '@particle-academy/fancy-chat-js';

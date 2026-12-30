@@ -378,6 +378,7 @@ export function AgentThread(props: AgentThreadProps): ReactNode {
             expanded={expanded?.[item.id]}
             onExpandedChange={onExpandedChange ? (v) => onExpandedChange(item.id, v) : undefined}
             toolRowProps={toolRowProps}
+            contentOptions={partProps?.contentOptions}
             labels={props.labels}
           />
         </div>
@@ -403,7 +404,7 @@ export function AgentThread(props: AgentThreadProps): ReactNode {
         body = renderMessage(row);
         break;
       case "thinking":
-        body = <ThinkingBlock entry={row} expanded={open} onExpandedChange={setOpen} labels={props.labels} />;
+        body = <ThinkingBlock entry={row} expanded={open} onExpandedChange={setOpen} contentOptions={partProps?.contentOptions} labels={props.labels} />;
         break;
       case "tool":
         body = <ToolRow entry={row} expanded={open} onExpandedChange={setOpen} {...toolRowProps} labels={props.labels} />;

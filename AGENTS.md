@@ -12,7 +12,7 @@ npx fancy-chat-check-install
 ```
 
 - **Peers:** `@particle-academy/fancy-chat-js >=0.3.1 <2.0`,
-  `@particle-academy/react-fancy >=6.33.0 <7.0.0`, `react ^19`, `react-dom ^19`.
+  `@particle-academy/react-fancy >=6.39.0 <7.0.0`, `react ^19`, `react-dom ^19`.
   Optional: `@particle-academy/fancy-echarts` (for `./charts`) and
   `@particle-academy/prism-graph` (types for `./knowledge`).
 - **Node:** `>=22`.
@@ -106,6 +106,12 @@ key; MCP id `fancy-ui`). This package is listed there: find it with
   (`./bridges/agent-chat`); it has no decide, answer or send tool.
 
 ## Traps
+
+- Text and thinking use `CHAT_CONTENT_POLICY`: images become links with visible
+  addresses, and styles, ids and unrelated classes are omitted. Override
+  `contentOptions.sanitize` on PartView, ThinkingBlock or ActivityTimeline, or
+  `partViewProps.contentOptions.sanitize` on AgentThread. Use `undefined` only
+  for fully trusted text. Extensions and custom renderers are host-owned code.
 
 - **An author's `label` is a display name, not proof of who it is.** The backend
   chooses it, so it can match a person's name or another agent's. `AgentThread`

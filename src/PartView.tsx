@@ -1,5 +1,5 @@
 import { isValidElement, type HTMLAttributes, type ReactNode } from "react";
-import { Badge, Button, Card, CodeBlock, ContentRenderer, Table, Text } from "@particle-academy/react-fancy";
+import { Badge, Button, Card, CodeBlock, ContentRenderer, CHAT_CONTENT_POLICY, Table, Text } from "@particle-academy/react-fancy";
 import type { ContentRendererProps } from "@particle-academy/react-fancy";
 import { partToText, type Part, type PartRegistry } from "@particle-academy/fancy-chat-js";
 
@@ -27,7 +27,7 @@ export interface PartViewProps {
   /** A card action with kind `post-back`: a recorded human action. It can never decide an approval. */
   onCardAction?: (part: Part, actionId: string) => void;
   /** Options for every text part's ContentRenderer (extensions, a markup holdBack, ...). */
-  contentOptions?: Pick<ContentRendererProps, "extensions" | "copyButtons" | "onCopy" | "clipboardWriter" | "holdBack" | "transform" | "lineSpacing">;
+  contentOptions?: Pick<ContentRendererProps, "extensions" | "copyButtons" | "onCopy" | "clipboardWriter" | "holdBack" | "transform" | "lineSpacing" | "sanitize">;
   /** How `approval` and `question` parts render: the thread places the HITL record here. */
   renderHitl?: (part: Part) => ReactNode;
   labels?: Partial<ChatLabels>;
@@ -79,7 +79,7 @@ export function PartView(props: PartViewProps): ReactNode {
           {part.format === "plain" ? (
             <Text className="whitespace-pre-wrap break-words">{asString(part.text)}</Text>
           ) : (
-            <ContentRenderer {...contentOptions} value={asString(part.text)} format="markdown" streaming={streaming} />
+            <ContentRenderer sanitize={CHAT_CONTENT_POLICY} {...contentOptions} value={asString(part.text)} format="markdown" streaming={streaming} />
           )}
         </div>
       );

@@ -58,11 +58,19 @@ implements the fancy-chat-js contract.
 
 - Run `npx fancy-chat-check-install` after installing (and in CI): it exits 1 and
   names every `@particle-academy` package whose entry files are missing.
-- This package peers on `@particle-academy/react-fancy >=6.33.0 <7.0.0` (the
-  intent colours), and optionally on `@particle-academy/prism-graph >=0.3.0 <2.0` for
+- This package peers on `@particle-academy/react-fancy >=6.39.0 <7.0.0` (the
+  shared chat prose policy and intent colours), and optionally on `@particle-academy/prism-graph >=0.3.0 <2.0` for
   the `./knowledge` types: add it as a dev dependency if you type-check against them.
 
 ## Use
+
+Message text and thinking use react-fancy's `CHAT_CONTENT_POLICY`. Images are
+shown as links with their addresses; inline styles, ids and unrelated classes
+are omitted. A host can pass `partViewProps.contentOptions.sanitize` to AgentThread
+to choose a policy for both text and thinking. Standalone PartView, ThinkingBlock
+and ActivityTimeline take `contentOptions`. Set `sanitize: undefined` only when
+the host fully trusts the text and wants the previous rendering. Explicit
+attachments and custom renderer components remain controlled by the host.
 
 ```tsx
 import { AgentComposer, AgentThread, createHttpTransport, useAgentThread } from "@particle-academy/fancy-chat-ui";

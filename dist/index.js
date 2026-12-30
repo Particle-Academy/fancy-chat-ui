@@ -1,6 +1,6 @@
 import { emptyThreadState, createSeqLog, rowsOf, partToText, optionTone, canSubmitAnswer, pickActionable, undoWindow, matchTypedApproval, CORE_PART_KINDS, ingestEvents, applyEvent } from '@particle-academy/fancy-chat-js';
 import { isValidElement, useState, useRef, useEffect, useMemo, useSyncExternalStore, useCallback } from 'react';
-import { Badge, Text, Card, Button, Table, CodeBlock, ContentRenderer, Textarea, RadioGroup, CheckboxGroup, Progress, Timeline, VirtualList, PromptInput, ChatMessage } from '@particle-academy/react-fancy';
+import { Badge, Text, Card, Button, Table, CodeBlock, ContentRenderer, CHAT_CONTENT_POLICY, Textarea, RadioGroup, CheckboxGroup, Progress, Timeline, VirtualList, PromptInput, ChatMessage } from '@particle-academy/react-fancy';
 import { jsx, jsxs, Fragment } from 'react/jsx-runtime';
 
 // src/transport.ts
@@ -510,7 +510,7 @@ function PartView(props) {
   if (custom) return /* @__PURE__ */ jsx("div", { ...handle, children: custom(part, ctx) });
   switch (allowed ? part.kind : "") {
     case "text":
-      return /* @__PURE__ */ jsx("div", { ...handle, children: part.format === "plain" ? /* @__PURE__ */ jsx(Text, { className: "whitespace-pre-wrap break-words", children: asString(part.text) }) : /* @__PURE__ */ jsx(ContentRenderer, { ...contentOptions, value: asString(part.text), format: "markdown", streaming }) });
+      return /* @__PURE__ */ jsx("div", { ...handle, children: part.format === "plain" ? /* @__PURE__ */ jsx(Text, { className: "whitespace-pre-wrap break-words", children: asString(part.text) }) : /* @__PURE__ */ jsx(ContentRenderer, { sanitize: CHAT_CONTENT_POLICY, ...contentOptions, value: asString(part.text), format: "markdown", streaming }) });
     case "code":
       return /* @__PURE__ */ jsx("div", { ...handle, children: /* @__PURE__ */ jsx(CodeBlock, { code: asString(part.code), title: typeof part.filename === "string" ? part.filename : void 0, language: asString(part.language) }) });
     case "table": {
@@ -722,7 +722,7 @@ function useExpanded(expanded, onExpandedChange, initial = false) {
   };
   return [value, set];
 }
-function ThinkingBlock({ entry, expanded, onExpandedChange, labels: l }) {
+function ThinkingBlock({ entry, expanded, onExpandedChange, labels: l, contentOptions }) {
   const labels = mergeLabels(l);
   const [open, setOpen] = useExpanded(expanded, onExpandedChange);
   return /* @__PURE__ */ jsxs("div", { "data-fancy-chat-thinking": entry.thinkingId ?? entry.runId, "data-fancy-chat-thinking-live": entry.live ? "true" : "false", className: "flex flex-col gap-1", children: [
@@ -730,7 +730,7 @@ function ThinkingBlock({ entry, expanded, onExpandedChange, labels: l }) {
       /* @__PURE__ */ jsx(Badge, { color: entry.live ? "accent" : "zinc", variant: "soft", size: "sm", dot: entry.live, children: entry.live ? labels.thinkingLive : labels.thinking }),
       /* @__PURE__ */ jsx(Button, { size: "xs", variant: "ghost", "data-fancy-chat-thinking-toggle": "", "aria-expanded": open, onClick: () => setOpen(!open), children: open ? labels.hideThinking : labels.showThinking })
     ] }),
-    open ? /* @__PURE__ */ jsx("div", { "data-fancy-chat-thinking-text": "", className: "border-l-2 border-[color:var(--fancy-border,var(--color-zinc-200))] pl-3 text-sm opacity-80 dark:border-[color:var(--fancy-border-dark,var(--color-zinc-700))]", children: /* @__PURE__ */ jsx(ContentRenderer, { value: entry.text, format: "markdown", streaming: entry.live }) }) : null
+    open ? /* @__PURE__ */ jsx("div", { "data-fancy-chat-thinking-text": "", className: "border-l-2 border-[color:var(--fancy-border,var(--color-zinc-200))] pl-3 text-sm opacity-80 dark:border-[color:var(--fancy-border-dark,var(--color-zinc-700))]", children: /* @__PURE__ */ jsx(ContentRenderer, { sanitize: CHAT_CONTENT_POLICY, ...contentOptions, value: entry.text, format: "markdown", streaming: entry.live }) }) : null
   ] });
 }
 function ToolOutput({ text, language, failure, cut, labels }) {
@@ -815,7 +815,7 @@ function PlanRow({ entry, onShowApproval, labels: l }) {
 }
 var isTool = (e) => "toolCallId" in e;
 var TONE = { neutral: "zinc", running: "info", ok: "success", failure: "danger", refusal: "zinc" };
-function ActivityTimeline({ id, entries, running, expanded, onExpandedChange, toolRowProps, labels: l }) {
+function ActivityTimeline({ id, entries, running, expanded, onExpandedChange, toolRowProps, labels: l, contentOptions }) {
   const labels = mergeLabels(l);
   const [toggled, setToggled] = useState(null);
   const open = expanded ?? toggled ?? running;
@@ -843,7 +843,7 @@ function ActivityTimeline({ id, entries, running, expanded, onExpandedChange, to
       // chat's activity must be readable the moment it lands (and in a virtual list).
       /* @__PURE__ */ jsx(Timeline, { animated: false, children: entries.map((e) => {
         const tone = isTool(e) ? e.outcome ?? "running" : "neutral";
-        return /* @__PURE__ */ jsx(Timeline.Item, { color: TONE[tone] ?? "zinc", active: tone === "running", children: /* @__PURE__ */ jsx("div", { "data-fancy-chat-activity-item": "", "data-fancy-chat-activity-tone": tone, children: isTool(e) ? /* @__PURE__ */ jsx(ToolRow, { entry: e, ...toolRowProps, labels: l }) : /* @__PURE__ */ jsx(ThinkingBlock, { entry: e, labels: l }) }) }, isTool(e) ? `tool:${e.toolCallId}` : `thinking:${e.thinkingId ?? e.runId}`);
+        return /* @__PURE__ */ jsx(Timeline.Item, { color: TONE[tone] ?? "zinc", active: tone === "running", children: /* @__PURE__ */ jsx("div", { "data-fancy-chat-activity-item": "", "data-fancy-chat-activity-tone": tone, children: isTool(e) ? /* @__PURE__ */ jsx(ToolRow, { entry: e, ...toolRowProps, labels: l }) : /* @__PURE__ */ jsx(ThinkingBlock, { entry: e, contentOptions, labels: l }) }) }, isTool(e) ? `tool:${e.toolCallId}` : `thinking:${e.thinkingId ?? e.runId}`);
       }) })
     ) : null
   ] });
@@ -1158,6 +1158,7 @@ function AgentThread(props) {
           expanded: expanded?.[item.id],
           onExpandedChange: onExpandedChange ? (v) => onExpandedChange(item.id, v) : void 0,
           toolRowProps,
+          contentOptions: partProps?.contentOptions,
           labels: props.labels
         }
       ) });
@@ -1176,7 +1177,7 @@ function AgentThread(props) {
         body = renderMessage(row);
         break;
       case "thinking":
-        body = /* @__PURE__ */ jsx(ThinkingBlock, { entry: row, expanded: open, onExpandedChange: setOpen, labels: props.labels });
+        body = /* @__PURE__ */ jsx(ThinkingBlock, { entry: row, expanded: open, onExpandedChange: setOpen, contentOptions: partProps?.contentOptions, labels: props.labels });
         break;
       case "tool":
         body = /* @__PURE__ */ jsx(ToolRow, { entry: row, expanded: open, onExpandedChange: setOpen, ...toolRowProps, labels: props.labels });

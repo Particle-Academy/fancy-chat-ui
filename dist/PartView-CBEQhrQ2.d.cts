@@ -97,7 +97,7 @@ interface PartViewProps {
     /** A card action with kind `post-back`: a recorded human action. It can never decide an approval. */
     onCardAction?: (part: Part, actionId: string) => void;
     /** Options for every text part's ContentRenderer (extensions, a markup holdBack, ...). */
-    contentOptions?: Pick<ContentRendererProps, "extensions" | "copyButtons" | "onCopy" | "clipboardWriter" | "holdBack" | "transform" | "lineSpacing">;
+    contentOptions?: Pick<ContentRendererProps, "extensions" | "copyButtons" | "onCopy" | "clipboardWriter" | "holdBack" | "transform" | "lineSpacing" | "sanitize">;
     /** How `approval` and `question` parts render: the thread places the HITL record here. */
     renderHitl?: (part: Part) => ReactNode;
     labels?: Partial<ChatLabels>;

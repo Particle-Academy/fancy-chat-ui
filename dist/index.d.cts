@@ -1,6 +1,6 @@
 import { ChatEvent, Part, AnswerDraft, ThreadState, Row, Gap, Decision, ApprovalRecord, QuestionRecord, ThinkingEntry, ToolEntry, TurnEntry, PlanEntry, MessageEntry, TypedApprovalConfig, UndoEntry } from '@particle-academy/fancy-chat-js';
-import { C as ChatLabels, a as PartViewProps } from './PartView-DWzAn_Qb.cjs';
-export { D as DEFAULT_LABELS, b as PartRenderContext, P as PartRenderer, c as PartView, R as RefResolver, m as mergeLabels } from './PartView-DWzAn_Qb.cjs';
+import { C as ChatLabels, a as PartViewProps } from './PartView-CBEQhrQ2.cjs';
+export { D as DEFAULT_LABELS, b as PartRenderContext, P as PartRenderer, c as PartView, R as RefResolver, m as mergeLabels } from './PartView-CBEQhrQ2.cjs';
 import { ReactNode } from 'react';
 import { PromptTriggerItem, PromptTrigger, PromptDraft, PromptAttachment, PromptCmd, PromptMention } from '@particle-academy/react-fancy';
 
@@ -260,9 +260,10 @@ interface ThinkingBlockProps {
     expanded?: boolean;
     onExpandedChange?: (expanded: boolean) => void;
     labels?: Partial<ChatLabels>;
+    contentOptions?: PartViewProps["contentOptions"];
 }
 /** One merged, collapsible thinking block per run, with a live state. */
-declare function ThinkingBlock({ entry, expanded, onExpandedChange, labels: l }: ThinkingBlockProps): ReactNode;
+declare function ThinkingBlock({ entry, expanded, onExpandedChange, labels: l, contentOptions }: ThinkingBlockProps): ReactNode;
 interface ToolRowProps {
     entry: ToolEntry;
     expanded?: boolean;
@@ -315,13 +316,14 @@ interface ActivityTimelineProps {
     onExpandedChange?: (expanded: boolean) => void;
     /** Passed to every ToolRow: `resolveOutput`, `maxOutputChars`, `onRetry`. */
     toolRowProps?: Pick<ToolRowProps, "resolveOutput" | "maxOutputChars" | "onRetry" | "renderOutput">;
+    contentOptions?: PartViewProps["contentOptions"];
     labels?: Partial<ChatLabels>;
 }
 /**
  * A run's activity on react-fancy's Timeline: expanded while running, then
  * collapsed to a summary such as "3 tool calls · 4.2 s · 1 failed".
  */
-declare function ActivityTimeline({ id, entries, running, expanded, onExpandedChange, toolRowProps, labels: l }: ActivityTimelineProps): ReactNode;
+declare function ActivityTimeline({ id, entries, running, expanded, onExpandedChange, toolRowProps, labels: l, contentOptions }: ActivityTimelineProps): ReactNode;
 interface ModelErrorProps {
     turn: TurnEntry;
     /** Retry the failed turn. Without it, the error shows with no Retry. */

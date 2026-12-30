@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { Badge, Button, CodeBlock, ContentRenderer, Progress, Text, Timeline } from "@particle-academy/react-fancy";
+import { Badge, Button, CodeBlock, ContentRenderer, CHAT_CONTENT_POLICY, Progress, Text, Timeline } from "@particle-academy/react-fancy";
+import type { PartViewProps } from "./PartView";
 import type { ButtonColor } from "@particle-academy/react-fancy";
 import type { PlanEntry, ThinkingEntry, ToolEntry, TurnEntry } from "@particle-academy/fancy-chat-js";
 
@@ -21,10 +22,11 @@ export interface ThinkingBlockProps {
   expanded?: boolean;
   onExpandedChange?: (expanded: boolean) => void;
   labels?: Partial<ChatLabels>;
+  contentOptions?: PartViewProps["contentOptions"];
 }
 
 /** One merged, collapsible thinking block per run, with a live state. */
-export function ThinkingBlock({ entry, expanded, onExpandedChange, labels: l }: ThinkingBlockProps): ReactNode {
+export function ThinkingBlock({ entry, expanded, onExpandedChange, labels: l, contentOptions }: ThinkingBlockProps): ReactNode {
   const labels = mergeLabels(l);
   const [open, setOpen] = useExpanded(expanded, onExpandedChange);
   return (
@@ -39,7 +41,7 @@ export function ThinkingBlock({ entry, expanded, onExpandedChange, labels: l }: 
       </div>
       {open ? (
         <div data-fancy-chat-thinking-text="" className="border-l-2 border-[color:var(--fancy-border,var(--color-zinc-200))] pl-3 text-sm opacity-80 dark:border-[color:var(--fancy-border-dark,var(--color-zinc-700))]">
-          <ContentRenderer value={entry.text} format="markdown" streaming={entry.live} />
+          <ContentRenderer sanitize={CHAT_CONTENT_POLICY} {...contentOptions} value={entry.text} format="markdown" streaming={entry.live} />
         </div>
       ) : null}
     </div>
@@ -238,6 +240,7 @@ export interface ActivityTimelineProps {
   onExpandedChange?: (expanded: boolean) => void;
   /** Passed to every ToolRow: `resolveOutput`, `maxOutputChars`, `onRetry`. */
   toolRowProps?: Pick<ToolRowProps, "resolveOutput" | "maxOutputChars" | "onRetry" | "renderOutput">;
+  contentOptions?: PartViewProps["contentOptions"];
   labels?: Partial<ChatLabels>;
 }
 
@@ -247,7 +250,7 @@ const TONE: Record<string, "brand" | "success" | "danger" | "zinc" | "info"> = {
  * A run's activity on react-fancy's Timeline: expanded while running, then
  * collapsed to a summary such as "3 tool calls · 4.2 s · 1 failed".
  */
-export function ActivityTimeline({ id, entries, running, expanded, onExpandedChange, toolRowProps, labels: l }: ActivityTimelineProps): ReactNode {
+export function ActivityTimeline({ id, entries, running, expanded, onExpandedChange, toolRowProps, labels: l, contentOptions }: ActivityTimelineProps): ReactNode {
   const labels = mergeLabels(l);
   // Uncontrolled, it follows `running` until the reader toggles it.
   const [toggled, setToggled] = useState<boolean | null>(null);
@@ -289,7 +292,7 @@ export function ActivityTimeline({ id, entries, running, expanded, onExpandedCha
             return (
               <Timeline.Item key={isTool(e) ? `tool:${e.toolCallId}` : `thinking:${e.thinkingId ?? e.runId}`} color={TONE[tone] ?? "zinc"} active={tone === "running"}>
                 <div data-fancy-chat-activity-item="" data-fancy-chat-activity-tone={tone}>
-                  {isTool(e) ? <ToolRow entry={e} {...toolRowProps} labels={l} /> : <ThinkingBlock entry={e} labels={l} />}
+                  {isTool(e) ? <ToolRow entry={e} {...toolRowProps} labels={l} /> : <ThinkingBlock entry={e} contentOptions={contentOptions} labels={l} />}
                 </div>
               </Timeline.Item>
             );

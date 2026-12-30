@@ -202,6 +202,15 @@ const MUTATIONS = [
   ["capabilities reset in an effect (loops an inline transport)", "src/useAgentThread.ts", "  useEffect(() => {\n    if (!transport.capabilities) return;", "  useEffect(() => {\n    setLoadedCapabilities(null);\n    if (!transport.capabilities) return;"],
   ["stale capabilities on a new transport", "src/useAgentThread.ts", "loadedCapabilities && loadedCapabilities.transport === transport ?", "loadedCapabilities ?"],
   ["outcome not re-derived on new events", "src/useAgentThread.ts", "[sent, transport, snapshot.version], // eslint-disable-line", "[sent, transport], // eslint-disable-line"],
+  // ./core
+  ["a component in ./core", "src/core.ts", 'export { queuedMessages } from "./queue";', 'export { queuedMessages } from "./queue";\nexport { QueueBar } from "./QueueBar";'],
+  ["a react-fancy type in ./core", "src/suggestions.ts", 'import type { ComposerDraft } from "./composerTypes";', 'import type { PromptDraft as ComposerDraft } from "@particle-academy/react-fancy";'],
+  ["CommonJS entries carry their own copies", "tsup.config.ts", "splitting: true,", "splitting: false,"],
+  ["the transport needs a document", "src/transport.ts", "(globalThis as { document?: Document }).document;", "document;"],
+  ["the transport needs EventSource", "src/transport.ts", "(globalThis as { EventSource?: typeof EventSource }).EventSource;", "EventSource;"],
+  ["the transport reads a streaming body", "src/transport.ts", "const text = await res.text();", "const text = res.body ? await res.text() : \"\";"],
+  ["stop leaves the held poll open", "src/transport.ts", "        abort.abort();\n", ""],
+  ["the root entry loses an export", "src/index.ts", 'export { sendOutcomeOf } from "./sendOutcome";\n', ""],
 ];
 
 function runSuite() {

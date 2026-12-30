@@ -1,8 +1,9 @@
 import { ReactNode } from 'react';
-import { P as PartRenderer } from './PartView-DWzAn_Qb.cjs';
+import { P as PartRenderer } from './PartView-ByT_zPiv.cjs';
 import { F as FactGraphProps } from './graph-DKlGQEuJ.cjs';
 import '@particle-academy/react-fancy';
 import '@particle-academy/fancy-chat-js';
+import './labels-DyIPcgDU.cjs';
 import '@particle-academy/prism-graph';
 
 /** The neutral chart spec a `chart` part carries (fancy-chat-js validates it). */

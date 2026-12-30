@@ -8,6 +8,22 @@ version number is not a stability promise until 1.0; read the entry.
 
 ## [Unreleased]
 
+### Added
+
+- **`@particle-academy/fancy-chat-ui/core`: the chat logic with no HTML component**, for a
+  React Native app or a renderer of your own. It has the thread store, the HTTP
+  transport, `useAgentThread`, `sendOutcomeOf`, `actionableIn`, the quick-reply helpers,
+  `queuedMessages`, the labels, the trigger registry, the surface profile helpers and
+  their types. It imports only `react` and `@particle-academy/fancy-chat-js`, and needs
+  no `document`, `EventSource` or streaming `fetch`. It is tested in Node with the
+  browser globals removed; it has not been run on a phone or in an emulator.
+
+### Changed
+
+- The CommonJS build shares code between entries through chunk files, as the ESM build
+  already did, so a store made through `./core` is the root entry's own. Nothing to do:
+  every export, type and behaviour of `.`, `./knowledge` and `./charts` is unchanged.
+
 ## [0.6.1] - 2026-12-27
 
 ### Fixed

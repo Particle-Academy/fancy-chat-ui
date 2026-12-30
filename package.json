@@ -99,7 +99,7 @@
     "@particle-academy/fancy-chat-js": "^0.3.1",
     "@particle-academy/fancy-echarts": "^6.3.0",
     "@particle-academy/prism-graph": "^0.3.0",
-    "@particle-academy/react-fancy": "^6.33.0",
+    "@particle-academy/react-fancy": "^6.39.0",
     "@types/node": "^22",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",
